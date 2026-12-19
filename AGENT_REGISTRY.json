@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "mvp_active_count": 5,
+  "total_planned_count": 13,
+  "default_model": "qwen3:4b",
+  "fallback_model": "qwen3:4b-instruct",
+  "agents": [
+    {"id": "agent_01_director", "code": "AGENT_01", "name": "Marketing Director", "title_vi": "Giám đốc Marketing AI", "room_id": "director", "status": "MVP_ACTIVE"},
+    {"id": "agent_02_website_seo", "code": "AGENT_02", "name": "Website SEO Manager", "title_vi": "Trưởng phòng Website SEO", "room_id": "website_seo", "status": "MVP_ACTIVE"},
+    {"id": "agent_03_content_seo", "code": "AGENT_03", "name": "Content SEO Manager", "title_vi": "Trưởng phòng Content SEO", "room_id": "content_seo", "status": "MVP_ACTIVE"},
+    {"id": "agent_04_social_media", "code": "AGENT_04", "name": "Social Media Manager", "title_vi": "Trưởng phòng Social Media", "room_id": "social_media", "status": "MVP_ACTIVE"},
+    {"id": "agent_05_growth", "code": "AGENT_05", "name": "Growth Marketing Manager", "title_vi": "Trưởng phòng Growth Marketing", "room_id": "growth", "status": "MVP_ACTIVE"},
+    {"id": "agent_06_tech_seo", "code": "AGENT_06", "name": "Technical SEO Specialist", "title_vi": "Chuyên viên Technical SEO", "room_id": "website_seo", "status": "STANDBY"},
+    {"id": "agent_07_keyword", "code": "AGENT_07", "name": "Keyword Analyst", "title_vi": "Chuyên viên Phân tích Từ khóa", "room_id": "content_seo", "status": "STANDBY"},
+    {"id": "agent_08_data", "code": "AGENT_08", "name": "Data Analyst", "title_vi": "Chuyên viên Phân tích Dữ liệu", "room_id": "director", "status": "STANDBY"},
+    {"id": "agent_09_planner", "code": "AGENT_09", "name": "Content Planner", "title_vi": "Chuyên viên Lập kế hoạch Nội dung", "room_id": "content_seo", "status": "STANDBY"},
+    {"id": "agent_10_writer", "code": "AGENT_10", "name": "Content Writer", "title_vi": "Chuyên viên Viết bài SEO", "room_id": "content_seo", "status": "STANDBY"},
+    {"id": "agent_11_reviewer", "code": "AGENT_11", "name": "Content Reviewer", "title_vi": "Chuyên viên Kiểm duyệt Nội dung", "room_id": "approval", "status": "STANDBY"},
+    {"id": "agent_12_fb", "code": "AGENT_12", "name": "Facebook Specialist", "title_vi": "Chuyên viên Facebook", "room_id": "social_media", "status": "STANDBY"},
+    {"id": "agent_13_yt_tt", "code": "AGENT_13", "name": "YouTube & TikTok Specialist", "title_vi": "Chuyên viên YouTube & TikTok", "room_id": "social_media", "status": "STANDBY"}
+  ]
+}
