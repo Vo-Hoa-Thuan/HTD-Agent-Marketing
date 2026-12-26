@@ -117,6 +117,16 @@ class Task(SQLModel, table=True):
     requires_approval: bool = Field(default=False)
     approval_status: Optional[str] = Field(default=None)
     sync_status: str = Field(default="LOCAL_ONLY")
+    is_qa_test: bool = Field(default=False, index=True)
+    account_id: str = Field(default="local_agent", index=True)
+    request_source: str = Field(default="UI", index=True)
+    idempotency_key: Optional[str] = Field(default=None, index=True)
+    locked_by: Optional[str] = Field(default=None, index=True)
+    lock_expires_at: Optional[datetime] = None
+    remaining_work: Optional[str] = None
+    changes_made: Dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    rollback_ref: Optional[str] = None
+    approval_id: Optional[str] = Field(default=None, index=True)
     dedup_hash: Optional[str] = Field(default=None, index=True)
     checkpoint_data: Dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
     retry_count: int = Field(default=0)
@@ -294,6 +304,7 @@ class Approval(SQLModel, table=True):
     payload_summary: str
     payload_data: Dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
     status: ApprovalStatus = Field(default=ApprovalStatus.PENDING, index=True)
+    is_qa_test: bool = Field(default=False, index=True)
     reviewed_by: Optional[str] = None
     review_note: Optional[str] = None
     expires_at: Optional[datetime] = None
@@ -339,4 +350,45 @@ class ErrorLog(SQLModel, table=True):
     message: str
     task_id: Optional[str] = None
     recovered: bool = Field(default=False)
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+# 20. shared_memory (V2.0 Universal Shared Workspace)
+class SharedMemory(SQLModel, table=True):
+    __tablename__ = "shared_memory"
+    id: str = Field(primary_key=True)
+    topic: str = Field(index=True)
+    memory_type: str = Field(default="finding", index=True)  # decision, finding, context, checkpoint
+    content: str
+    account_id: str = Field(default="local_agent", index=True)
+    task_id: Optional[str] = Field(default=None, index=True)
+    source_name: str = Field(default="shared_workspace")
+    tags: Optional[str] = None
+    created_at: datetime = Field(default_factory=utcnow)
+    updated_at: datetime = Field(default_factory=utcnow)
+
+
+# 21. workspace_accounts (V2.0 Universal Account Registry — equal tools, identity logged)
+class WorkspaceAccount(SQLModel, table=True):
+    __tablename__ = "workspace_accounts"
+    account_id: str = Field(primary_key=True)
+    display_name: str
+    auth_method: str = Field(default="bearer_token")
+    is_active: bool = Field(default=True)
+    last_seen_at: Optional[datetime] = None
+    tasks_created: int = Field(default=0)
+    tasks_completed: int = Field(default=0)
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+# 22. token_metrics (V2.0 Low-Token Intelligence Engine measurement)
+class TokenMetric(SQLModel, table=True):
+    __tablename__ = "token_metrics"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    tool_name: str = Field(index=True)
+    account_id: str = Field(default="local_agent", index=True)
+    response_bytes: int = Field(default=0)
+    estimated_tokens: int = Field(default=0)
+    cache_hit: bool = Field(default=False)
+    duration_ms: int = Field(default=0)
     created_at: datetime = Field(default_factory=utcnow)

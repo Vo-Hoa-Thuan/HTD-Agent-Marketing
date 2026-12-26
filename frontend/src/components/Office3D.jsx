@@ -51,7 +51,7 @@ export function mapBackendStatusToHive(status) {
   }
 }
 
-export default function Office3D({ agents = [], enabled3D = true, ollamaOk = true, onSelectAgent }) {
+export default function Office3D({ agents = [], enabled3D = true, ecoMode = false, ollamaOk = true, onSelectAgent }) {
   const containerRef = useRef(null);
   const hiveRef = useRef(null);
 
@@ -60,7 +60,7 @@ export default function Office3D({ agents = [], enabled3D = true, ollamaOk = tru
     const hive = createAgentHive(containerRef.current, {
       ngonNgu: 'vi',
       layout: HTD_OFFICE_LAYOUT,
-      fps: 30,
+      fps: ecoMode ? 15 : 30,
       bong: false,
       hud: true,
       chuThich: true,
@@ -78,7 +78,7 @@ export default function Office3D({ agents = [], enabled3D = true, ollamaOk = tru
       hive.dispose();
       hiveRef.current = null;
     };
-  }, [enabled3D]);
+  }, [enabled3D, ecoMode]);
 
   useEffect(() => {
     if (!hiveRef.current) return;

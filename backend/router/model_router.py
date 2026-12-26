@@ -185,6 +185,35 @@ class ModelRouter:
             "cost_vnd": 0.0,
         }
 
+    async def draft_public_with_a6_or_local(
+        self,
+        job_uuid_hex: Optional[str],
+        task_type: str,
+        product: str,
+        public_specs: str,
+        topic: str,
+        approved_public: bool,
+        local_fallback_text: str = "",
+    ) -> Dict[str, Any]:
+        """Routes public copy drafting through htd_a6.bridge.draft_or_local (OFF by default, falls back to local)."""
+        from backend.router.a6_service import a6_service
+
+        def _local_fn() -> Dict[str, Any]:
+            return {
+                "draft": local_fallback_text or f"[Bản nháp Local HTD] {product} — {topic}",
+                "review": "Bản nháp tạo nội bộ (Local), cần kiểm tra trước khi duyệt.",
+            }
+
+        return await a6_service.draft_public_copy(
+            job_uuid_hex=job_uuid_hex,
+            task_type=task_type,
+            product=product,
+            public_specs=public_specs,
+            topic=topic,
+            approved_public=approved_public,
+            local_fn=_local_fn,
+        )
+
     @staticmethod
     async def _log_usage(**kwargs: Any) -> None:
         async with async_session_factory() as session:

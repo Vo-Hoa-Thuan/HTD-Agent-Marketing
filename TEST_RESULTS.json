@@ -1,27 +1,23 @@
 {
-  "date": "2026-12-19",
-  "qa_type": "FINAL_INDEPENDENT_QA",
-  "go_status": "GO_LOCAL",
-  "go_live_sync": false,
-  "go_production_write": false,
-  "pytest_summary": {
-    "file": "tests/test_acceptance.py",
-    "passed": 5,
-    "failed": 0
+  "date": "2026-12-20",
+  "version": "1.2.0",
+  "go_status": {
+    "GO_LOCAL": "GO",
+    "GO_HTD_DATA": "GO",
+    "GO_LIVE_READ_ONLY": "PARTIAL_GO (WordPress READ_ONLY PASS; Google AUTH_REQUIRED)",
+    "GO_LIVE_SYNC": "NO_GO",
+    "GO_PRODUCTION_WRITE": "NO_GO"
   },
-  "independent_fullstack_qa": {
-    "script": "scripts/independent_qa.py",
-    "backend_startup": "PASS",
-    "frontend_startup": "PASS",
-    "frontend_proxy_api": "PASS",
-    "ollama_connected": true,
-    "websocket_events_received": 10,
-    "workflow_01_tasks_created": 5,
-    "live_approval_gate": "PASS",
-    "workflow_05_daily_report": "PASS",
-    "chatgpt_manual_handoff": "PASS",
-    "persistence_across_restart_tasks": 22,
-    "total_cost_vnd": 0.0,
+  "pytest": {"passed": 5, "failed": 0},
+  "v12_live_qa": {
+    "frontend_and_proxy": "PASS",
+    "qa_isolation": {"total": 42, "production": 35, "qa_filtered": 7},
+    "wordpress_live_readonly": {"status": "READ_ONLY", "posts_read": 10},
+    "google_oauth_gsc_ga4": "AUTH_REQUIRED",
+    "shared_memory_5_agents": "PASS",
+    "chrome_devtools_mcp": "BLOCKED (DevToolsActivePort not enabled)",
+    "total_tokens_local": 82889,
+    "api_cost_vnd": 0.0,
     "errors": []
   }
 }

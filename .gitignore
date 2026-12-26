@@ -13,6 +13,7 @@ dist-demo/
 
 # Environment & Secrets
 .env
+secrets/
 *.local.json
 *credentials*.json
 *secret*.json

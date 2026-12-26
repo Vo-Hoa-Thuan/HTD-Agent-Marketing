@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from sqlmodel import select
 
 from backend.config import settings
-from backend.database import async_session_factory
+from backend.database import async_session_factory, search_kb_fts
 from backend.models import (
     Agent,
     AgentRuntimeStatus,
@@ -124,14 +124,39 @@ class WorkflowEngine:
     def start(self) -> None:
         if self._worker_task is None or self._worker_task.done():
             self._worker_task = asyncio.create_task(self._queue_loop())
+        if not hasattr(self, "_daily_task") or self._daily_task is None or self._daily_task.done():
+            self._daily_task = asyncio.create_task(self._daily_1715_loop())
 
     async def stop(self) -> None:
-        if self._worker_task and not self._worker_task.done():
-            self._worker_task.cancel()
+        for t in (self._worker_task, getattr(self, "_daily_task", None)):
+            if t and not t.done():
+                t.cancel()
+                try:
+                    await t
+                except asyncio.CancelledError:
+                    pass
+
+    async def _daily_1715_loop(self) -> None:
+        """Automatic Daily Management Report scheduler at 17:15 Asia/Ho_Chi_Minh (Phase 23)."""
+        vn_tz = timezone(timedelta(hours=7))
+        while True:
             try:
-                await self._worker_task
+                now_vn = datetime.now(vn_tz)
+                if now_vn.hour == 17 and now_vn.minute == 15:
+                    today_str = now_vn.strftime("%Y-%m-%d")
+                    async with async_session_factory() as session:
+                        existing = (
+                            await session.execute(
+                                select(DailyReport).where(DailyReport.report_date == today_str)
+                            )
+                        ).scalars().first()
+                    if not existing:
+                        await self.generate_daily_report()
+                await asyncio.sleep(50.0)
             except asyncio.CancelledError:
-                pass
+                raise
+            except Exception:
+                await asyncio.sleep(60.0)
 
     async def _set_agent_status(
         self,
@@ -171,17 +196,31 @@ class WorkflowEngine:
             },
         )
 
-    async def _build_htd_context(self) -> str:
-        """Reads real HTD data from SQLite (never fabricates metrics)."""
+    async def _build_htd_context(self, query_text: str = "") -> str:
+        """Shared Agent Memory: retrieves top-K FTS5 HTD data + recent cross-agent results + pending approvals."""
+        kb_hits = await search_kb_fts(query_text or "HTD Android Box Camera", limit=5)
         async with async_session_factory() as session:
-            kbs = (await session.execute(select(KnowledgeBase))).scalars().all()
-            prods = (await session.execute(select(Product).limit(15))).scalars().all()
-            kws = (await session.execute(select(Keyword).limit(15))).scalars().all()
-            socials = (await session.execute(select(SocialPost).limit(10))).scalars().all()
+            prods = (await session.execute(select(Product).order_by(Product.priority_rank).limit(8))).scalars().all()
+            kws = (await session.execute(select(Keyword).limit(10))).scalars().all()
+            socials = (await session.execute(select(SocialPost).limit(6))).scalars().all()
+            recent_results = (
+                await session.execute(select(TaskResult).order_by(TaskResult.created_at.desc()).limit(4))
+            ).scalars().all()
+            pending_aprs = (
+                await session.execute(select(Approval).where(Approval.status == ApprovalStatus.PENDING).limit(5))
+            ).scalars().all()
 
-        lines = ["=== DỮ LIỆU HTD VIỆT NAM HIỆN CÓ TRONG HỆ THỐNG ==="]
-        for kb in kbs:
-            lines.append(f"- [{kb.source_name}] {kb.topic}: {kb.content}")
+        lines = ["=== BỘ NHỚ CHUNG HTD VIỆT NAM (SHARED AGENT MEMORY · FTS5) ==="]
+        for kb in kb_hits:
+            lines.append(f"- [{kb['source_name']}] {kb['topic']}: {kb['content'][:320]}")
+        if recent_results:
+            lines.append("Kết quả gần đây của các Agent khác (tránh trùng lặp):")
+            for r in recent_results:
+                lines.append(f"  * [{r.agent_id}] {r.summary_vi[:140]}")
+        if pending_aprs:
+            lines.append(f"Đề xuất đang chờ duyệt ({len(pending_aprs)}):")
+            for a in pending_aprs:
+                lines.append(f"  * [{a.action_type}] {a.payload_summary[:100]}")
 
         if prods:
             lines.append(f"Sản phẩm đã import ({len(prods)} mẫu):")
@@ -215,6 +254,7 @@ class WorkflowEngine:
         priority: str = "P1",
         workflow_code: Optional[str] = None,
         run_async: bool = True,
+        is_qa_test: bool = False,
     ) -> Dict[str, Any]:
         """Director receives user goal, prevents duplicates, decomposes into specialist tasks."""
         dedup_hash = hashlib.sha256(f"{workflow_code or 'GOAL'}:{goal_text.strip()}".encode("utf-8")).hexdigest()[:24]
@@ -241,6 +281,7 @@ class WorkflowEngine:
                 assigned_agent_id="agent_01_director",
                 priority=TaskPriority(priority) if priority in ("P0", "P1", "P2") else TaskPriority.P1,
                 status=TaskStatus.QUEUED,
+                is_qa_test=is_qa_test,
                 dedup_hash=dedup_hash,
             )
             session.add(parent_task)
@@ -320,7 +361,7 @@ class WorkflowEngine:
             data_source="SQLite + HTD Knowledge Base",
         )
 
-        context_text = await self._build_htd_context()
+        context_text = await self._build_htd_context(f"{task.title} {task.description}")
 
         try:
             if agent.id == "agent_01_director":
@@ -413,6 +454,7 @@ class WorkflowEngine:
                         assigned_agent_id=aid,
                         priority=TaskPriority(sub["priority"]) if sub.get("priority") in ("P0", "P1", "P2") else TaskPriority.P1,
                         status=TaskStatus.QUEUED,
+                        is_qa_test=task.is_qa_test,
                         requires_approval=bool(sub.get("requires_approval", False)),
                     )
                 )
@@ -484,6 +526,7 @@ class WorkflowEngine:
                             payload_summary=out["summary_vi"][:300],
                             payload_data=out,
                             status=ApprovalStatus.PENDING,
+                            is_qa_test=t.is_qa_test,
                             expires_at=datetime.now(timezone.utc) + timedelta(hours=24),
                         )
                     )

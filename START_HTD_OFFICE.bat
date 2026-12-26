@@ -9,7 +9,9 @@ if not exist ".env" (
     copy ".env.example" ".env" >nul
 )
 
-echo [1/3] Kiem tra Ollama Local AI...
+echo [1/3] Kiem tra Ollama Local AI (1 model, 1 worker)...
+set OLLAMA_NUM_PARALLEL=1
+set OLLAMA_MAX_LOADED_MODELS=1
 start /min cmd /c "ollama serve"
 timeout /t 2 >nul
 

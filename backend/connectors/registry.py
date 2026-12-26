@@ -5,7 +5,8 @@ from typing import Any, Dict, List
 
 from sqlmodel import select
 
-from backend.config import settings
+from backend.config import BASE_DIR, settings
+from backend.connectors.google_oauth import get_auth_config_status
 from backend.database import async_session_factory
 from backend.models import AuditLog, Connector, ConnectorStatus
 from backend.router.model_router import model_router
@@ -44,20 +45,31 @@ async def refresh_all_connectors() -> List[Dict[str, Any]]:
                     c.last_error = None
                 else:
                     c.status = ConnectorStatus.NOT_CONNECTED
-            elif c.id == "google_sheets":
-                if settings.GOOGLE_SERVICE_ACCOUNT_PATH and Path(settings.GOOGLE_SERVICE_ACCOUNT_PATH).exists():
+            elif c.id in ("google_sheets", "google_drive", "gsc", "ga4"):
+                g_status = get_auth_config_status()
+                if g_status["oauth_token_present"]:
                     c.status = ConnectorStatus.READ_ONLY
                     c.mode = "READ_ONLY"
+                    c.last_error = None
+                    c.config_notes = "Đã xác thực Google OAuth (READ_ONLY)"
+                elif g_status["oauth_client_configured"]:
+                    c.status = ConnectorStatus.AUTH_REQUIRED
+                    c.mode = "SNAPSHOT_MODE" if c.id == "google_sheets" else "READ_ONLY"
+                    c.config_notes = "Đã có google_client_secret.json — bấm 'Xác thực Google OAuth' để đăng nhập"
                 else:
                     c.status = ConnectorStatus.NOT_CONNECTED
-                    c.mode = "SNAPSHOT_MODE"
-                    c.config_notes = "SNAPSHOT_MODE (dùng XLSX/CSV cục bộ; chưa cấp Google Sheets API)"
+                    c.mode = "SNAPSHOT_MODE" if c.id == "google_sheets" else "READ_ONLY"
             elif c.id == "gemini":
                 if settings.GEMINI_API_KEY:
                     c.status = ConnectorStatus.READ_ONLY
                     c.last_error = None
+                    c.config_notes = "Đã cấu hình GEMINI_API_KEY (Free Tier, không tự động chuyển paid)"
                 else:
                     c.status = ConnectorStatus.NOT_CONNECTED
+            elif c.id == "wordpress":
+                if settings.WP_USERNAME and settings.WP_APP_PASSWORD:
+                    c.status = ConnectorStatus.READ_ONLY
+                    c.config_notes = f"READ_ONLY + WP Application Password ({settings.WP_BASE_URL})"
             elif c.id == "chatgpt":
                 c.status = ConnectorStatus.READ_ONLY
                 c.mode = "MANUAL_HANDOFF"

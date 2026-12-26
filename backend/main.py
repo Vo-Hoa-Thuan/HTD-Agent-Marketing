@@ -6,13 +6,28 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 import psutil
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Header, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlmodel import select
 
 from backend.config import BASE_DIR, settings
+from backend.connectors.google_oauth import (
+    exchange_oauth_code,
+    get_auth_config_status,
+    get_oauth_authorization_url,
+    sync_central_sheet_all_tabs,
+    sync_ga4_readonly,
+    sync_google_sheet_readonly,
+    sync_gsc_readonly,
+)
 from backend.connectors.registry import refresh_all_connectors
+from backend.connectors.wordpress_client import (
+    cross_check_products_vs_master,
+    sync_wordpress_public_readonly,
+)
 from backend.data.htd_importer import (
     import_csv_snapshot,
     import_xlsx_snapshot,
@@ -24,6 +39,9 @@ from backend.engine.workflow_engine import (
     workflow_engine,
     ws_manager,
 )
+from backend.engine.wp_action_engine import wp_apply_approved, wp_audit_batch, wp_create_preview_proposal, wp_rollback
+from backend.mcp.htd_mcp_server import MCP_TOOLS, execute_mcp_tool
+from backend.router.a6_service import ADMIN_CSRF_TOKEN, a6_service
 from backend.models import (
     Agent,
     AgentRuntimeStatus,
@@ -36,11 +54,14 @@ from backend.models import (
     Keyword,
     ModelUsage,
     Product,
+    SharedMemory,
     SocialPost,
     SyncLog,
     Task,
     TaskResult,
     TaskStatus,
+    TokenMetric,
+    WorkspaceAccount,
 )
 from backend.router.model_router import model_router
 
@@ -62,6 +83,13 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def _safe_validation_handler(_request: Request, exc: RequestValidationError):
+    """Never echo raw secret inputs in 422 validation errors."""
+    safe_errors = [{"loc": e.get("loc"), "msg": e.get("msg"), "type": e.get("type")} for e in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": safe_errors})
 
 app.add_middleware(
     CORSMiddleware,
@@ -124,6 +152,184 @@ def _read_gpu_stats() -> Dict[str, Any]:
     return {"gpu_name": "N/A", "gpu_util_pct": 0.0, "vram_used_mb": 0.0, "vram_total_mb": 0.0}
 
 
+class A6KeyInput(BaseModel):
+    key: str
+
+
+class A6BatchKeysInput(BaseModel):
+    keys: list[str]
+
+
+class A6EnabledInput(BaseModel):
+    enabled: bool
+    confirmed_free_shared: bool = False
+
+
+class A6ProbeInput(BaseModel):
+    confirmed: bool = False
+
+
+def _verify_local_admin(request: Request, csrf_header: Optional[str]) -> None:
+    host = request.client.host if request.client else ""
+    if host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+        raise HTTPException(status_code=403, detail="ADMIN_LOOPBACK_ONLY")
+    origin = request.headers.get("origin")
+    if origin and origin not in (
+        f"http://127.0.0.1:{settings.FRONTEND_PORT}",
+        f"http://localhost:{settings.FRONTEND_PORT}",
+        f"http://127.0.0.1:{settings.APP_PORT}",
+        f"http://localhost:{settings.APP_PORT}",
+    ):
+        raise HTTPException(status_code=403, detail="INVALID_ORIGIN")
+    if csrf_header != ADMIN_CSRF_TOKEN:
+        raise HTTPException(status_code=403, detail="INVALID_CSRF_TOKEN")
+
+
+async def _audit_a6(action: str, slot: str, details: Dict[str, Any]) -> None:
+    async with async_session_factory() as session:
+        session.add(AuditLog(actor="local_admin", action=action, entity_type="a6api", entity_id=slot, details=details))
+        await session.commit()
+    await ws_manager.broadcast("a6api_status", {"action": action, "slot": slot})
+
+
+@app.get("/api/a6api/status")
+async def get_a6api_status(request: Request, response: Response) -> Dict[str, Any]:
+    host = request.client.host if request.client else ""
+    if host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+        raise HTTPException(status_code=403, detail="ADMIN_LOOPBACK_ONLY")
+    response.headers["Cache-Control"] = "no-store"
+    st = a6_service.get_status()
+    st["csrf_token"] = ADMIN_CSRF_TOKEN
+    return st
+
+
+@app.put("/api/a6api/keys/{slot}")
+async def put_a6api_key(
+    slot: str,
+    body: A6KeyInput,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.save_key(slot, body.key)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    await _audit_a6("A6_KEY_SAVED", slot, {"ok": True})
+    return res
+
+
+@app.post("/api/a6api/keys/batch")
+async def post_a6api_keys_batch(
+    body: A6BatchKeysInput,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.save_keys_batch(body.keys)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    await _audit_a6("A6_BATCH_SAVED", "batch", {"slots": res["saved_slots"]})
+    return res
+
+
+@app.delete("/api/a6api/keys/{slot}")
+async def delete_a6api_key(
+    slot: str,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.delete_key(slot)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    await _audit_a6("A6_KEY_DELETED", slot, {"ok": True})
+    return res
+
+
+@app.post("/api/a6api/keys/{slot}/pause")
+async def pause_a6api_key(
+    slot: str,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.set_paused(slot, True)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    await _audit_a6("A6_KEY_PAUSED", slot, {"paused": True})
+    return res
+
+
+@app.post("/api/a6api/keys/{slot}/resume")
+async def resume_a6api_key(
+    slot: str,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.set_paused(slot, False)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    await _audit_a6("A6_KEY_RESUMED", slot, {"paused": False})
+    return res
+
+
+@app.post("/api/a6api/keys/{slot}/probe")
+async def probe_a6api_key(
+    slot: str,
+    body: A6ProbeInput,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.probe_slot(slot, confirmed=body.confirmed)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    await _audit_a6("A6_KEY_PROBED", slot, {"result": res["probe_result"]})
+    return res
+
+
+@app.post("/api/a6api/enabled")
+async def toggle_a6api_enabled(
+    body: A6EnabledInput,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        res = a6_service.set_enabled(body.enabled, confirmed_free_shared=body.confirmed_free_shared)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    await _audit_a6("A6_ENABLED_CHANGED", "global", {"enabled": body.enabled})
+    return res
+
+
 @app.get("/api/health")
 async def health() -> Dict[str, Any]:
     return {
@@ -135,6 +341,25 @@ async def health() -> Dict[str, Any]:
     }
 
 
+def _read_process_breakdown() -> Dict[str, float]:
+    buckets = {"backend_python_mb": 0.0, "frontend_node_mb": 0.0, "ollama_mb": 0.0, "chrome_mb": 0.0}
+    for proc in psutil.process_iter(["name", "memory_info"]):
+        try:
+            name = (proc.info["name"] or "").lower()
+            rss_mb = (proc.info["memory_info"].rss if proc.info["memory_info"] else 0) / (1024 * 1024)
+            if "ollama" in name:
+                buckets["ollama_mb"] += rss_mb
+            elif "chrome" in name:
+                buckets["chrome_mb"] += rss_mb
+            elif "node" in name:
+                buckets["frontend_node_mb"] += rss_mb
+            elif "python" in name:
+                buckets["backend_python_mb"] += rss_mb
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+    return {k: round(v, 1) for k, v in buckets.items()}
+
+
 @app.get("/api/system/resources")
 async def system_resources() -> Dict[str, Any]:
     cpu_pct = psutil.cpu_percent(interval=0.1)
@@ -142,6 +367,7 @@ async def system_resources() -> Dict[str, Any]:
     disk_d = shutil.disk_usage("D:\\") if Path("D:\\").exists() else shutil.disk_usage(str(BASE_DIR))
     gpu = _read_gpu_stats()
     ollama = await model_router.check_ollama_health()
+    proc_mem = _read_process_breakdown()
 
     async with async_session_factory() as session:
         usages = (await session.execute(select(ModelUsage))).scalars().all()
@@ -151,12 +377,17 @@ async def system_resources() -> Dict[str, Any]:
     return {
         "cpu_percent": cpu_pct,
         "ram_used_gb": round(vm.used / (1024**3), 2),
+        "ram_available_gb": round(vm.available / (1024**3), 2),
         "ram_total_gb": round(vm.total / (1024**3), 2),
         "ram_percent": vm.percent,
         "ssd_free_gb": round(disk_d.free / (1024**3), 2),
         "ssd_total_gb": round(disk_d.total / (1024**3), 2),
         **gpu,
+        "process_memory_mb": proc_mem,
         "ollama": ollama,
+        "ollama_max_workers": settings.OLLAMA_MAX_WORKERS,
+        "ollama_max_loaded_models": settings.OLLAMA_MAX_LOADED_MODELS,
+        "ollama_num_ctx": settings.OLLAMA_NUM_CTX,
         "api_cost_vnd": total_cost_vnd,
         "total_tokens_local": total_tokens,
         "free_only": settings.FREE_ONLY,
@@ -235,9 +466,12 @@ async def toggle_agent(agent_id: str) -> Dict[str, Any]:
 
 
 @app.get("/api/tasks")
-async def list_tasks() -> Dict[str, Any]:
+async def list_tasks(include_qa: bool = True) -> Dict[str, Any]:
     async with async_session_factory() as session:
-        tasks = (await session.execute(select(Task).order_by(Task.created_at.desc()))).scalars().all()
+        stmt = select(Task).order_by(Task.created_at.desc())
+        if not include_qa:
+            stmt = stmt.where(Task.is_qa_test == False)  # noqa: E712
+        tasks = (await session.execute(stmt)).scalars().all()
         results = (await session.execute(select(TaskResult))).scalars().all()
     res_by_task: Dict[str, list] = {}
     for r in results:
@@ -251,14 +485,14 @@ async def list_tasks() -> Dict[str, Any]:
 
 
 @app.post("/api/tasks/goal")
-async def submit_goal(req: GoalRequest) -> Dict[str, Any]:
+async def submit_goal(req: GoalRequest, is_qa_test: bool = False) -> Dict[str, Any]:
     if not req.goal.strip():
         raise HTTPException(status_code=400, detail="Mục tiêu không được để trống")
-    return await workflow_engine.submit_goal(req.goal, priority=req.priority)
+    return await workflow_engine.submit_goal(req.goal, priority=req.priority, is_qa_test=is_qa_test)
 
 
 @app.post("/api/workflows/{workflow_code}/run")
-async def run_workflow(workflow_code: str) -> Dict[str, Any]:
+async def run_workflow(workflow_code: str, is_qa_test: bool = False) -> Dict[str, Any]:
     wf = WORKFLOW_DEFINITIONS.get(workflow_code)
     if not wf:
         raise HTTPException(status_code=404, detail="Không tìm thấy workflow")
@@ -266,7 +500,7 @@ async def run_workflow(workflow_code: str) -> Dict[str, Any]:
         rep = await workflow_engine.generate_daily_report()
         return {"workflow": workflow_code, "report": rep}
     return await workflow_engine.submit_goal(
-        wf["goal"], priority=wf["priority"], workflow_code=workflow_code
+        wf["goal"], priority=wf["priority"], workflow_code=workflow_code, is_qa_test=is_qa_test
     )
 
 
@@ -290,9 +524,12 @@ async def recover_tasks() -> Dict[str, Any]:
 
 
 @app.get("/api/approvals")
-async def list_approvals() -> Dict[str, Any]:
+async def list_approvals(include_qa: bool = True) -> Dict[str, Any]:
     async with async_session_factory() as session:
-        rows = (await session.execute(select(Approval).order_by(Approval.created_at.desc()))).scalars().all()
+        stmt = select(Approval).order_by(Approval.created_at.desc())
+        if not include_qa:
+            stmt = stmt.where(Approval.is_qa_test == False)  # noqa: E712
+        rows = (await session.execute(stmt)).scalars().all()
     return {"approvals": [r.model_dump() for r in rows]}
 
 
@@ -317,6 +554,148 @@ async def get_connectors() -> Dict[str, Any]:
 async def refresh_connectors() -> Dict[str, Any]:
     items = await refresh_all_connectors()
     return {"connectors": items}
+
+
+@app.get("/api/connectors/google/status")
+async def google_auth_status() -> Dict[str, Any]:
+    return get_auth_config_status()
+
+
+@app.get("/api/connectors/google/oauth-url")
+async def google_oauth_url() -> Dict[str, Any]:
+    return get_oauth_authorization_url()
+
+
+@app.get("/api/connectors/google/callback")
+async def google_oauth_callback(code: str) -> Dict[str, Any]:
+    return await exchange_oauth_code(code)
+
+
+@app.post("/api/connectors/google/sync")
+async def google_sheet_sync(spreadsheet_id: str, range_name: str = "A1:Z200") -> Dict[str, Any]:
+    return await sync_google_sheet_readonly(spreadsheet_id, range_name)
+
+
+@app.post("/api/connectors/gsc/sync")
+async def gsc_sync(site_url: str = "https://htd.net.vn/", days: int = 28) -> Dict[str, Any]:
+    return await sync_gsc_readonly(site_url=site_url, days=days)
+
+
+@app.post("/api/connectors/ga4/sync")
+async def ga4_sync(property_id: str) -> Dict[str, Any]:
+    return await sync_ga4_readonly(property_id=property_id)
+
+
+@app.post("/api/connectors/wordpress/sync")
+async def wordpress_sync(per_page: int = 20) -> Dict[str, Any]:
+    return await sync_wordpress_public_readonly(per_page=per_page)
+
+
+@app.get("/api/connectors/wordpress/crosscheck")
+async def wordpress_crosscheck() -> Dict[str, Any]:
+    return await cross_check_products_vs_master()
+
+
+@app.post("/api/connectors/google/central-sync")
+async def google_central_sync() -> Dict[str, Any]:
+    return await sync_central_sheet_all_tabs()
+
+
+# --- Phase 06: WordPress Action Engine ---
+@app.get("/api/wp/audit")
+async def api_wp_audit(limit: int = 20) -> Dict[str, Any]:
+    return await wp_audit_batch(limit=limit)
+
+
+@app.post("/api/wp/preview")
+async def api_wp_preview(post_id: int, changes: Dict[str, Any], account_id: str = "admin") -> Dict[str, Any]:
+    return await wp_create_preview_proposal(post_id=post_id, changes=changes, account_id=account_id)
+
+
+@app.post("/api/wp/apply/{approval_id}")
+async def api_wp_apply(approval_id: str, account_id: str = "admin") -> Dict[str, Any]:
+    return await wp_apply_approved(approval_id=approval_id, account_id=account_id)
+
+
+@app.post("/api/wp/rollback/{approval_id}")
+async def api_wp_rollback(approval_id: str, account_id: str = "admin") -> Dict[str, Any]:
+    return await wp_rollback(approval_id=approval_id, account_id=account_id)
+
+
+# --- Phase 01 & 05: Universal Shared Workspace & Token Metrics ---
+@app.get("/api/workspace/overview")
+async def workspace_overview() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        accounts = (await session.execute(select(WorkspaceAccount))).scalars().all()
+        memories = (await session.execute(select(SharedMemory).order_by(SharedMemory.created_at.desc()).limit(20))).scalars().all()
+        metrics = (await session.execute(select(TokenMetric).order_by(TokenMetric.created_at.desc()).limit(50))).scalars().all()
+    return {
+        "accounts": [a.model_dump() for a in accounts],
+        "memories": [m.model_dump() for m in memories],
+        "token_metrics_summary": {
+            "total_calls": len(metrics),
+            "total_bytes": sum(m.response_bytes for m in metrics),
+            "total_estimated_tokens": sum(m.estimated_tokens for m in metrics),
+            "cache_hits": sum(1 for m in metrics if m.cache_hit),
+        },
+    }
+
+
+# --- Phase 04: HTD Master MCP Server (JSON-RPC 2.0 Streamable HTTP) ---
+@app.get("/mcp/info")
+async def mcp_info() -> Dict[str, Any]:
+    return {
+        "name": "htd-master-mcp",
+        "version": "2.0.0",
+        "protocol": "MCP JSON-RPC 2.0",
+        "tools_count": len(MCP_TOOLS),
+        "auth_configured": bool(settings.MCP_ACCESS_TOKEN),
+        "tools": [t["name"] for t in MCP_TOOLS],
+    }
+
+
+@app.post("/mcp")
+async def mcp_endpoint(
+    request: Request,
+    authorization: Optional[str] = Header(default=None),
+    x_htd_account: Optional[str] = Header(default="chatgpt_shared"),
+) -> Dict[str, Any]:
+    if settings.MCP_ACCESS_TOKEN:
+        expected = f"Bearer {settings.MCP_ACCESS_TOKEN}"
+        if authorization != expected:
+            raise HTTPException(status_code=401, detail="Unauthorized MCP token")
+
+    body = await request.json()
+    rpc_id = body.get("id")
+    method = body.get("method", "")
+    params = body.get("params") or {}
+
+    if method == "initialize":
+        return {
+            "jsonrpc": "2.0",
+            "id": rpc_id,
+            "result": {
+                "protocolVersion": "2024-11-05",
+                "serverInfo": {"name": "htd-master-mcp", "version": "2.0.0"},
+                "capabilities": {"tools": {}},
+            },
+        }
+    if method == "tools/list":
+        return {"jsonrpc": "2.0", "id": rpc_id, "result": {"tools": MCP_TOOLS}}
+    if method == "tools/call":
+        tool_name = params.get("name", "")
+        tool_args = params.get("arguments") or {}
+        exec_res = await execute_mcp_tool(tool_name, tool_args, account_id=x_htd_account or "chatgpt_shared")
+        return {
+            "jsonrpc": "2.0",
+            "id": rpc_id,
+            "result": {
+                "content": [{"type": "text", "text": __import__("json").dumps(exec_res["result"], ensure_ascii=False, default=str)}],
+                "_meta": exec_res["meta"],
+            },
+        }
+
+    return {"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
 
 @app.get("/api/data/manifest")

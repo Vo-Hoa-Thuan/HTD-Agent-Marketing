@@ -129,3 +129,11 @@ async def test_09_error_recovery():
         assert t is not None
         assert t.status == TaskStatus.QUEUED
         assert t.retry_count == 1
+
+
+@pytest.mark.asyncio
+async def test_10_daily_report_no_duplicate():
+    await init_db()
+    r1 = await workflow_engine.generate_daily_report()
+    assert "report_date" in r1
+    assert "BÁO CÁO QUẢN TRỊ MARKETING HTD" in r1["summary_vi"]

@@ -5,6 +5,7 @@ import {
   ShieldCheck, TrendingUp, Users, Box
 } from 'lucide-react';
 import Office3D from './components/Office3D.jsx';
+import A6ApiPanel from './components/A6ApiPanel.jsx';
 
 const NAV_ITEMS = [
   { id: 'overview', label: '1. Tổng quan', icon: LayoutDashboard },
@@ -26,6 +27,12 @@ const NAV_ITEMS = [
 export default function App() {
   const [tab, setTab] = useState('overview');
   const [enabled3D, setEnabled3D] = useState(true);
+  const [ecoMode, setEcoMode] = useState(false);
+  const [hideQaData, setHideQaData] = useState(false);
+  const [connFilter, setConnFilter] = useState('ALL');
+  const [selectedConnGuide, setSelectedConnGuide] = useState(null);
+  const [gsheetIdInput, setGsheetIdInput] = useState('1hrEVbKHG9FwhbiQJkjG8h4bfus6-Y_w8F5Jwn6GYLRg');
+  const [ga4PropInput, setGa4PropInput] = useState('');
   const [overview, setOverview] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [approvals, setApprovals] = useState([]);
@@ -36,6 +43,8 @@ export default function App() {
   const [reports, setReports] = useState({ daily_reports: [], audit_logs: [], error_logs: [] });
   const [workflows, setWorkflows] = useState({});
   const [appSettings, setAppSettings] = useState(null);
+  const [workspaceOv, setWorkspaceOv] = useState(null);
+  const [mcpInfo, setMcpInfo] = useState(null);
 
   const [goalInput, setGoalInput] = useState('');
   const [goalPriority, setGoalPriority] = useState('P1');
@@ -43,10 +52,10 @@ export default function App() {
 
   const fetchAll = async () => {
     try {
-      const [ov, tk, ap, cn, mf, dt, rs, rp, wf, st] = await Promise.all([
+      const [ov, tk, ap, cn, mf, dt, rs, rp, wf, st, wso, mcpi] = await Promise.all([
         fetch('/api/dashboard/overview').then((r) => r.json()),
-        fetch('/api/tasks').then((r) => r.json()),
-        fetch('/api/approvals').then((r) => r.json()),
+        fetch(`/api/tasks?include_qa=${!hideQaData}`).then((r) => r.json()),
+        fetch(`/api/approvals?include_qa=${!hideQaData}`).then((r) => r.json()),
         fetch('/api/connectors').then((r) => r.json()),
         fetch('/api/data/manifest').then((r) => r.json()),
         fetch('/api/data/overview').then((r) => r.json()),
@@ -54,6 +63,8 @@ export default function App() {
         fetch('/api/reports').then((r) => r.json()),
         fetch('/api/workflows').then((r) => r.json()),
         fetch('/api/settings').then((r) => r.json()),
+        fetch('/api/workspace/overview').then((r) => r.json()),
+        fetch('/mcp/info').then((r) => r.json()),
       ]);
       setOverview(ov);
       setTasks(tk.tasks || []);
@@ -65,6 +76,8 @@ export default function App() {
       setReports(rp);
       setWorkflows(wf.workflows || {});
       setAppSettings(st);
+      setWorkspaceOv(wso);
+      setMcpInfo(mcpi);
     } catch (e) {
       console.error('Fetch error:', e);
     }
@@ -83,7 +96,7 @@ export default function App() {
       clearInterval(timer);
       if (ws) ws.close();
     };
-  }, []);
+  }, [hideQaData]);
 
   const handleSubmitGoal = async (e) => {
     e.preventDefault();
@@ -189,8 +202,11 @@ export default function App() {
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button className="btn" onClick={() => setEcoMode((v) => !v)}>
+              {ecoMode ? 'Eco: 15 FPS' : 'Chuẩn: 30 FPS'}
+            </button>
             <button className="btn" onClick={() => setEnabled3D((v) => !v)}>
-              {enabled3D ? 'Chế độ 3D: BẬT (30 FPS)' : 'Chế độ 2D (Tiết kiệm)'}
+              {enabled3D ? 'Chế độ 3D: BẬT' : 'Chế độ 2D (Tiết kiệm)'}
             </button>
           </div>
         </header>
@@ -220,13 +236,15 @@ export default function App() {
                   <div className="card-title">CPU / RAM / VRAM</div>
                   <div className="kpi-val">{resources ? `${resources.cpu_percent}%` : 'Chưa có dữ liệu'}</div>
                   <div style={{ fontSize: 12, color: 'var(--muted)' }}>
-                    RAM: {resources?.ram_used_gb ?? '-'}/{resources?.ram_total_gb ?? '-'} GB · VRAM: {resources?.vram_used_mb ?? '-'}/{resources?.vram_total_mb ?? '-'} MB
+                    RAM: {resources?.ram_used_gb ?? '-'}/{resources?.ram_total_gb ?? '-'} GB (Trống: {resources?.ram_available_gb ?? '-'} GB) · VRAM: {resources?.vram_used_mb ?? '-'}/{resources?.vram_total_mb ?? '-'} MB
                   </div>
                 </div>
                 <div className="card">
-                  <div className="card-title">Chi phí API / Đồng bộ</div>
+                  <div className="card-title">Chi phí API / MCP V2.0</div>
                   <div className="kpi-val">{resources ? `${resources.api_cost_vnd} VND` : '0 VND'}</div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)' }}>Sync gần nhất: {overview?.last_sync_mode || 'Chưa có dữ liệu'}</div>
+                  <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+                    MCP Tools: {mcpInfo?.tools_count ?? 0} · Accounts: {workspaceOv?.accounts?.length ?? 0} · Cache Hits: {workspaceOv?.token_metrics_summary?.cache_hits ?? 0}
+                  </div>
                 </div>
               </div>
 
@@ -235,7 +253,7 @@ export default function App() {
                   <h3 style={{ margin: 0 }}>Văn phòng AI Marketing 3D (Trạng thái Backend Thực tế)</h3>
                   <span className="pill">Đồng bộ thời gian thực qua WebSocket</span>
                 </div>
-                <Office3D agents={agents} enabled3D={enabled3D} ollamaOk={ollamaOk} onSelectAgent={() => setTab('agents')} />
+                <Office3D agents={agents} enabled3D={enabled3D} ecoMode={ecoMode} ollamaOk={ollamaOk} onSelectAgent={() => setTab('agents')} />
               </div>
             </>
           )}
@@ -316,6 +334,10 @@ export default function App() {
               <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <h3 style={{ marginTop: 0 }}>Hàng đợi Phê duyệt (FAIL_CLOSED)</h3>
+                  <label style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                    <input type="checkbox" checked={hideQaData} onChange={(e) => setHideQaData(e.target.checked)} />
+                    Ẩn dữ liệu QA Test
+                  </label>
                 </div>
                 {approvals.length === 0 ? <div style={{ color: 'var(--muted)' }}>Chưa có yêu cầu cần duyệt.</div> : approvals.map((ap) => (
                   <div key={ap.id} style={{ padding: 12, border: '1px solid var(--border)', borderRadius: 8, marginBottom: 10 }}>
@@ -399,28 +421,124 @@ export default function App() {
           {tab === 'social_media' && renderDeptView('agent_04_social_media', 'Social Media Manager (Facebook, YouTube, TikTok, Shopee)')}
           {tab === 'growth' && renderDeptView('agent_05_growth', 'Growth Marketing Manager (Đối thủ, Backlink, Keyword Gap)')}
 
-          {tab === 'connectors' && (
-            <div className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-                <h3 style={{ marginTop: 0 }}>Trung tâm Kết nối ({connectors.length})</h3>
-                <button className="btn primary" onClick={handleRefreshConnectors}>Kiểm tra Health Check</button>
-              </div>
-              <table className="table">
-                <thead><tr><th>Kết nối</th><th>Nhóm</th><th>Chế độ</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
-                <tbody>
-                  {connectors.map((c) => (
-                    <tr key={c.id}>
-                      <td><strong>{c.name}</strong></td>
-                      <td>{c.category}</td>
-                      <td>{c.mode}</td>
-                      <td><span className={`pill ${c.status === 'CONNECTED' ? 'ok' : c.status === 'READ_ONLY' ? 'info' : c.status === 'ERROR' ? 'err' : 'warn'}`}>{c.status}</span></td>
-                      <td style={{ fontSize: 12, color: 'var(--muted)' }}>{c.last_error || c.config_notes}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          {tab === 'connectors' && (() => {
+            const connectedCount = connectors.filter((c) => c.status === 'CONNECTED' || c.status === 'READ_ONLY').length;
+            const needAuthCount = connectors.filter((c) => c.status === 'AUTH_REQUIRED' || c.status === 'NOT_CONNECTED').length;
+            const filteredConns = connFilter === 'ALL'
+              ? connectors
+              : connFilter === 'ACTIVE'
+              ? connectors.filter((c) => c.status === 'CONNECTED' || c.status === 'READ_ONLY')
+              : connectors.filter((c) => c.status === 'AUTH_REQUIRED' || c.status === 'NOT_CONNECTED');
+
+            const CONNECTOR_GUIDES = {
+              google_sheets: '1) Tạo OAuth Client JSON (Desktop/Web) trên Google Cloud (không bật Billing). 2) Lưu file JSON vào máy và điền đường dẫn vào GOOGLE_OAUTH_CLIENT_PATH trong file .env. 3) Khởi động lại Backend và bấm "Xác thực Google OAuth".',
+              google_drive: 'Dùng chung Google OAuth 2.0 với quyền drive.readonly. Sau khi xác thực OAuth, hệ thống tự đọc metadata thư mục được chia sẻ.',
+              gsc: 'Dùng chung Google OAuth 2.0 (scope webmasters.readonly) với tài khoản Google có quyền xem Search Console của https://htd.net.vn/.',
+              ga4: 'Dùng chung Google OAuth 2.0 (scope analytics.readonly) + nhập GA4 Property ID của htd.net.vn.',
+              woocommerce: 'Vào WP Admin htd.net.vn -> WooCommerce -> Settings -> Advanced -> REST API -> Tạo Key quyền Read (chỉ đọc), lưu vào Windows Credential Manager hoặc .env.',
+              youtube_data: 'Hiện đã có 755 video qua CSV Snapshot. Nếu muốn live: tạo YouTube Data API v3 Key miễn phí trên Google Cloud.',
+              facebook_graph: 'Tạo App trên Meta for Developers -> lấy Page Access Token (quyền pages_read_engagement) cho Fanpage HTD.',
+              tiktok: 'Đăng ký TikTok for Developers (Login Kit / Display API) cho @congngheoto26.',
+              shopee: 'Đăng ký Shopee Open Platform (Partner ID & Shop Authorization).',
+              gemini: 'Tạo API Key miễn phí tại Google AI Studio (Free Tier) và điền vào GEMINI_API_KEY trong .env (không bật Billing).',
+              chatgpt: 'Chế độ MANUAL_HANDOFF: sao chép gói prompt từ API /api/router/chatgpt-handoff dán vào ChatGPT Business UI.',
+            };
+
+            return (
+              <>
+                <div className="grid-4" style={{ marginBottom: 14 }}>
+                  <div className="card">
+                    <div className="card-title">Đang hoạt động (Connected / Read-Only)</div>
+                    <div className="kpi-val" style={{ color: '#34d399' }}>{connectedCount} / {connectors.length}</div>
+                  </div>
+                  <div className="card">
+                    <div className="card-title">Chờ xác thực / Chưa kết nối</div>
+                    <div className="kpi-val" style={{ color: '#fbbf24' }}>{needAuthCount}</div>
+                  </div>
+                  <div className="card">
+                    <div className="card-title">Chính sách chi phí</div>
+                    <div className="kpi-val" style={{ fontSize: 20, color: '#38bdf8' }}>FREE_ONLY · 0 VND</div>
+                  </div>
+                </div>
+
+                <div className="card" style={{ marginBottom: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                      <h3 style={{ margin: '0 10px 0 0' }}>Trung tâm Kết nối ({filteredConns.length})</h3>
+                      <button className={`btn ${connFilter === 'ALL' ? 'primary' : ''}`} onClick={() => setConnFilter('ALL')}>Tất cả</button>
+                      <button className={`btn ${connFilter === 'ACTIVE' ? 'primary' : ''}`} onClick={() => setConnFilter('ACTIVE')}>Đang chạy</button>
+                      <button className={`btn ${connFilter === 'NEED_AUTH' ? 'primary' : ''}`} onClick={() => setConnFilter('NEED_AUTH')}>Cần cấu hình</button>
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button className="btn" onClick={async () => {
+                        const r = await fetch('/api/connectors/google/oauth-url').then((x) => x.json());
+                        if (r.auth_url) { window.open(r.auth_url, '_blank'); }
+                        else { setNotice(r.message || `Google OAuth: ${r.status}`); }
+                      }}>Xác thực Google OAuth</button>
+                      <button className="btn" onClick={async () => {
+                        const r = await fetch('/api/connectors/wordpress/sync', { method: 'POST' }).then((x) => x.json());
+                        setNotice(`WordPress htd.net.vn (READ_ONLY): ${r.status} · Đã đọc ${r.posts_read ?? 0} bài`);
+                        fetchAll();
+                      }}>Đọc WordPress htd.net.vn</button>
+                      <button className="btn primary" onClick={handleRefreshConnectors}>Kiểm tra Health Check</button>
+                    </div>
+                  </div>
+
+                  {selectedConnGuide && (
+                    <div style={{ padding: 12, marginBottom: 12, borderRadius: 8, background: '#071226', border: '1px solid var(--accent)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                        <strong style={{ color: '#38bdf8' }}>Hướng dẫn kết nối: {selectedConnGuide.name}</strong>
+                        <button className="btn" onClick={() => setSelectedConnGuide(null)}>Đóng</button>
+                      </div>
+                      <div style={{ fontSize: 13, color: '#e2e8f0', lineHeight: 1.5 }}>
+                        {CONNECTOR_GUIDES[selectedConnGuide.id] || selectedConnGuide.config_notes || 'Xem chi tiết trong CONNECTION_MATRIX.md'}
+                      </div>
+                      {selectedConnGuide.id === 'google_sheets' && (
+                        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                          <input className="input" value={gsheetIdInput} onChange={(e) => setGsheetIdInput(e.target.value)} placeholder="Google Spreadsheet ID" />
+                          <button className="btn primary" onClick={async () => {
+                            const r = await fetch(`/api/connectors/google/sync?spreadsheet_id=${encodeURIComponent(gsheetIdInput)}`, { method: 'POST' }).then((x) => x.json());
+                            setNotice(`Google Sheets Sync: ${r.status} ${r.message || ''}`);
+                            fetchAll();
+                          }}>Test Sync READ_ONLY</button>
+                        </div>
+                      )}
+                      {selectedConnGuide.id === 'ga4' && (
+                        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                          <input className="input" value={ga4PropInput} onChange={(e) => setGa4PropInput(e.target.value)} placeholder="Nhập GA4 Property ID (VD: 123456789)" />
+                          <button className="btn primary" onClick={async () => {
+                            if (!ga4PropInput.trim()) return;
+                            const r = await fetch(`/api/connectors/ga4/sync?property_id=${encodeURIComponent(ga4PropInput)}`, { method: 'POST' }).then((x) => x.json());
+                            setNotice(`GA4 Sync: ${r.status} ${r.message || ''}`);
+                            fetchAll();
+                          }}>Test GA4 READ_ONLY</button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <table className="table">
+                    <thead><tr><th>Kết nối</th><th>Nhóm</th><th>Chế độ</th><th>Trạng thái</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                      {filteredConns.map((c) => (
+                        <tr key={c.id}>
+                          <td><strong>{c.name}</strong></td>
+                          <td>{c.category}</td>
+                          <td><code>{c.mode}</code></td>
+                          <td><span className={`pill ${c.status === 'CONNECTED' ? 'ok' : c.status === 'READ_ONLY' ? 'info' : c.status === 'ERROR' ? 'err' : 'warn'}`}>{c.status}</span></td>
+                          <td style={{ fontSize: 12, color: 'var(--muted)', maxWidth: 320 }}>{c.last_error || c.config_notes}</td>
+                          <td>
+                            <button className="btn" onClick={() => setSelectedConnGuide(c)}>Hướng dẫn</button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <A6ApiPanel onNotice={setNotice} />
+              </>
+            );
+          })()}
 
           {tab === 'reports' && (
             <div className="grid-2">

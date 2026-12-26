@@ -1,0 +1,1110 @@
+HTD | Bản trích dữ liệu chữ từ 01-MASTER-PRODUCT.xlsx
+Nguồn tại 19/12/2026. Bảo toàn vị trí ô và tên tab, không kèm hình, công thức, siêu dữ liệu hoặc liên kết xác thực. Không tự coi mô tả là thông số đã kiểm định.
+
+## NOTE R&D
+R2 | B=MINIBOX Cài Google map
+R3 | B=Box cho màn hình không có cảm ứng 
+
+## DANH MỤC
+R1 | A=  
+R3 | B=ANDROID BOX CHO Ô TÔ | D=Tên Sản Phẩm | E=Chip (CPU) | F=RAM / ROM | G=CH Play & SIM 4G | H=GPS Độc Lập | I=Cổng HDMI Out | J=Tích hợp Camera/ADAS | K=Chuẩn Kết Nối với Xe
+R4 | B=THÔNG TIN KỸ THUẬT  | D=HTD-AP 168 | E=Allwinner H618 (4 nhân) | F=2GB / 16GB | G=Không | H=Không | I=Không | J=Không | K=Cắm cáp (USB)
+R5 | D=HTD-D12SE NEW | E=Snapdragon 662 (8 nhân) | F=4GB / 64GB | G=Có | H=Có | I=Không | J=Không | K=Cắm cáp (USB)
+R6 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật) | D=HTD-D12S PRO | E=Snapdragon 665 (8 nhân) | F=4GB / 64GB | G=Có | H=Có | I=Có (1080P) | J=Không | K=Cắm cáp (USB)
+R7 | D=HTD-D14 ULTRA NEW | E=Snapdragon 680 (8 nhân) | F=4GB / 64GB | G=Có | H=Có | I=Có (1080P) | J=Không | K=Cắm cáp (USB)
+R8 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp) | D=HTD-D15 ULTRA NEW | E=Snapdragon 680 (8 nhân) | F=8GB / 128GB | G=Có | H=Có | I=Có (1080P) | J=Không | K=Cắm cáp (USB)
+R9 | D=HTD-D10 PLUS | E=Snapdragon 665 (8 nhân) | F=4GB / 64GB | G=Có | H=Có | I=Không | J=Không | K=Có dây (USB) & Không dây
+R10 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành) | D=HTD-D10 PRO | E=Snapdragon 665 (8 nhân) | F=8GB / 128GB | G=Có | H=Có | I=Không | J=Không | K=Chỉ kết nối Không dây (xe sang)
+R11 | D=HTD-D14 ULTRA ADAS | E=Snapdragon 680 (8 nhân) | F=4GB / 64GB | G=Có | H=Có | I=Có (1080P) | J=Cam 4K ADAS | K=Cắm cáp (USB)
+R12 | B=CHÂN DUNG KHÁCH HÀNG | D=HTD-D15 ULTRA ADAS | E=Snapdragon 680 (8 nhân) | F=8GB / 128GB | G=Có | H=Có | I=Có (1080P) | J=Cam 2 kênh 4K ADAS | K=Cắm cáp (USB)
+R14 | B=DANH SÁCH SẢN PHẨM
+R15 | B=HTD-AP 168
+R16 | B=HTD-D12SE NEW
+R17 | B=HTD-D12S PRO
+R18 | B=HTD-D14 ULTRA NEW
+R19 | B=HTD-D15 ULTRA NEW
+R20 | B=HTD-D10 PLUS
+R21 | B=HTD-D10 PRO
+R22 | B=HTD-D14 ULTRA ADAS
+R23 | B=HTD-D15 ULTRA ADAS
+R25 | B= CAMERA HÀNH TRÌNH
+R26 | B=THÔNG TIN KỸ THUẬT 
+R28 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R30 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R32 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R34 | B=CHÂN DUNG KHÁCH HÀNG
+R36 | B=DANH SÁCH SẢN PHẨM
+R37 | B=HTD-C20 2K ADAS
+R38 | B=HTD-C23 4K ADAS
+R39 | B=HTD-C23 4K DUAL ADAS
+R40 | B=HTD-C25 4G
+R41 | B=HTD-C25 4G DUAL
+R42 | B=HTD-C26 3M
+R44 | B=PHỤ KIỆN VINFAST
+R45 | B=THÔNG TIN KỸ THUẬT 
+R47 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R49 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R51 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R53 | B=CHÂN DUNG KHÁCH HÀNG
+R55 | B=DANH SÁCH SẢN PHẨM
+R56 | B=HTD-MHU MH-V5 PRO
+R57 | B=HTD-MHU MH-V2 PRO      
+R58 | B=HTD-MHU MH-V2 PLUS
+R59 | B=HTD-MHU MH-V2 BASE
+R60 | B=HTD-ODO 01-VF3 PLUS
+R61 | B=HTD-ODO 01-VF3 BASE
+R62 | B=HTD-Gương Điện G1-VF3
+R64 | B=TPMS CẢM BIẾN ÁP SUẤT LỐP
+R65 | B=THÔNG TIN KỸ THUẬT 
+R67 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R69 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R71 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R73 | B=CHÂN DUNG KHÁCH HÀNG
+R75 | B=DANH SÁCH SẢN PHẨM
+R76 | B=HTD-TP D22
+R77 | B=HTD-TP D23
+R78 | B=HTD-TP D24
+R79 | B=HTD-TP D26G
+R81 | B=BƠM ĐIỆN VÀ KÍCH BÌNH
+R82 | B=THÔNG TIN KỸ THUẬT 
+R84 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R86 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R88 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R90 | B=CHÂN DUNG KHÁCH HÀNG
+R92 | B=DANH SÁCH SẢN PHẨM
+R93 | B=HTD-P25
+R94 | B=HTD-PK026
+
+## TÍNH NĂNG ĐẶC BIỆT HTD
+R1 | C=ANDROID BOX 
+R2 | C=Apple CarPlay & Android Auto Không Dây | D=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R3 | C=Giao Diện HTD Launcher Thuần Việt | D= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R4 | C=App HTD Entertainment & Giải Trí Không Quảng Cáo | D=Tích hợp YouTube không quảng cáo, Zing MP3 và các nội dung giải trí ngay trên Android Box.
+R5 | C=Kho Ứng Dụng CH Play | D=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R6 | C=GPS Dual-Frequency GNSS | D=Hỗ trợ định vị vị trí, tốc độ và hành trình, tăng khả năng hoạt động của các ứng dụng bản đồ và cảnh báo giao thông.
+R7 | C=Trợ Lý A.I Thuần Việt KIKI | D=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R8 | C=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | D=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R9 | C=Hiển Thị Camera Hành Trình & Áp Suất Lốp | D=Kết nối camera hành trình và cảm biến áp suất lốp, hiển thị trực tiếp thông tin trên màn hình xe.
+R10 | C=Cổng Xuất Hình HDMI Out | D=Kết nối với màn hình gối đầu hoặc màn hình trần, hỗ trợ truyền nội dung giải trí từ Android Box sang màn hình phụ.
+R11 | C=Sử Dụng Độc Lập Không Phụ Thuộc Điện Thoại & CarPlay | D=Android Box có phần cứng riêng, có thể sử dụng các tính năng dẫn đường, giải trí và kết nối internet mà không cần phụ thuộc vào điện thoại.
+R12 | C=All in One – Đa Nhiệm Trên Một Màn Hình | D=Tập trung nhiều tiện ích như bản đồ, giải trí, camera, áp suất lốp và cảnh báo giao thông trên cùng một màn hình.
+R13 | C=Giám Sát Đỗ Xe 24/24 | D=Hỗ trợ theo dõi và ghi nhận các sự cố xảy ra xung quanh xe khi đang dừng đỗ.
+R14 | C=Định Vị GPS | D= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R15 | C=Ghi Hình Time-Lapse | D= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R16 | C=Cảm Biến Va Chạm G-Sensor | D=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R17 | C=Hỗ Trợ Lái Xe Thông Minh ADAS | D=Cảnh Báo Va Chạm(FCW)\nCảnh Báo Lệch Làn Đường(LDW)\nNhắc Xe Phía Trước Di Chuyển(FMW)
+R18 | C=Ghi Âm & Chụp Ảnh | D=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R20 | C=Camera hành trình
+R21 | C=Ghi hình đỗ xe 24/24 | D=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R22 | C=Định Vị GPS Và Hàng Rào Địa Lý | D= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R23 | C=Ghi Hình Time-Lapse | D= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R24 | C=Cảm Biến G-Sensor  | D=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R25 | C=Hệ Thống Hỗ Trợ Lái Xe ADAS | D= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R26 | C=Hệ Thống Hỗ Trợ Chuyển Làn LCA | D=Hỗ trợ phát hiện phương tiện đang di chuyển ở khu vực bên cạnh xe khi chuyển làn, đưa ra cảnh báo để người lái chủ động quan sát và xử lý.
+R27 | C=Hệ Thống Giám Sát Người Lái DMS | D=Theo dõi trạng thái người lái, hỗ trợ phát hiện các dấu hiệu như mất tập trung, buồn ngủ hoặc không chú ý khi lái xe, từ đó đưa ra cảnh báo kịp thời.
+R28 | C=Giám Sát Từ Xa | D=Theo dõi hình ảnh và tình trạng xe từ xa thông qua kết nối 4G
+R29 | C=Đàm Thoại 2 Chiều | D=Giao tiếp từ xa với người đang ở trong xe, khi cần trao đổi hoặc kiểm tra tình trạng xe.
+R30 | C=Cảnh Báo Điểm Mù BSD | D=Phát hiện phương tiện trong vùng điểm mù và đưa ra cảnh báo, hỗ trợ người lái quan sát và chuyển làn an toàn hơn.
+R31 | C=Quay Đêm Hồng Ngoại | D=Hỗ trợ ghi hình trong điều kiện thiếu sáng và ban đêm, giúp hình ảnh rõ hơn, đặc biệt khi quan sát trong cabin.
+R32 | C=Hỗ Trợ Lùi & Quan Sát Sau | D=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R33 | C=Ghi Âm & Chụp Ảnh | D=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R35 | C=MHU VF3-VF5
+R36 | C=Tích Hợp Hệ Thống Camera 360 | D=Quan sát toàn cảnh xung quanh xe với 4 mắt cam, hỗ trợ hạn chế điểm mù và tăng độ an toàn khi di chuyển.
+R37 | C=Tích hợp Camera Lùi AHD Sắc Nét | D=Quan sát rõ hình ảnh phía sau xe khi lùi, hỗ trợ người lái dễ dàng nhận biết chướng ngại vật và lùi, đỗ xe an toàn, thuận tiện hơn.
+R38 | C=Vietmap Live | D=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R39 | C=Trợ Lý Giọng Nói Kiki Auto | D=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R40 | C=HTD Entertainment & Giải Trí | D=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thống
+R41 | C=Tích Hợp Xem Áp Suất Lốp và Camera Hành Trình | D=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R42 | C=ODO
+R43 | C=Chuẩn Zin VinFast VF3 | D=vừa vặn, đồng bộ với nội thất và hạn chế ảnh hưởng đến kết cấu nguyên bản của xe.
+R44 | C=Tích Hợp Xem Camera Quan Sát | D=Cho phép hiển thị hình ảnh từ camera quan sát trên màn hình
+R45 | C=Đồng Bộ Canbus Thời Gian Thực | D=Kết nối với hệ thống CANBUS của xe để đọc và hiển thị dữ liệu xe theo thời gian thực
+R46 | C=Hỗ Trợ Apple CarPlay Không Dây & Android Auto Không Dây
+R47 | C=Bản Đồ Google Maps / Vietmap Live Qua Điện Thoại | D=Hỗ trợ sử dụng các ứng dụng bản đồ trên điện thoại và hiển thị thông tin dẫn đường trực tiếp trên màn hình.
+R48 | C=Hiển Thị Đầy Đủ Thông Số Xe | D=Hiển thị các thông tin cần thiết của xe như tốc độ, quãng đường và các dữ liệu vận hành được hỗ trợ thông qua CANBUS.
+R49 | C=Tích Hợp Xem Áp Suất Lốp và camera cập lề | D=Hiển thị thông tin áp suất và nhiệt độ lốp trên màn hình, giúp người lái dễ dàng theo dõi tình trạng 4 bánh và camera cập lề
+R50 | C=Gương
+R51 | C=Chuẩn Zin VinFast VF3 | D=Thiết kế theo form xe VF3, đảm bảo tính đồng bộ và vừa vặn khi lắp đặt.
+R52 | C=Chỉnh Điện 4 Hướng | D=Cho phép điều chỉnh mặt gương theo 4 hướng bằng nút điều khiển điện
+R53 | C=Gập Gương Tự Động | D=Hỗ trợ gập gương thuận tiện, giúp hạn chế va quẹt khi đỗ xe hoặc di chuyển trong không gian hẹp.
+R54 | C=Sấy Gương Đi Mưa | D=làm khô và hạn chế đọng nước trên bề mặt gương khi trời mưa, giúp duy trì tầm nhìn phía sau.
+R55 | C=Nút Chỉnh Điện Giúp Đóng, Mở Gương Tiện Lợi | D=Điều khiển đóng/mở gương nhanh chóng bằng nút bấm, thuận tiện trong quá trình sử dụng.
+R56 | C=Tích Hợp Sẵn Cổng Cảnh Báo Điểm Mù BSD | D=Tích hợp sẵn cổng kết nối BSD, thuận tiện nâng cấp thêm hệ thống cảnh báo điểm mù cho xe.
+R58 | C=PK026
+R59 | C=Kích Bình Ắc Quy 15 Lần | D=Hỗ trợ kích bình nhiều lần sau mỗi lần sạc đầy, thuận tiện sử dụng khi di chuyển xa.
+R60 | C=Đèn LED Cứu Hộ SOS | D=Tích hợp đèn LED hỗ trợ chiếu sáng và phát tín hiệu SOS khi xe gặp sự cố vào ban đêm hoặc nơi thiếu ánh sáng.
+R61 | C=Tích Hợp Chức Năng Thổi Bụi Vệ Sinh | D=Có thể sử dụng để thổi bụi và vệ sinh các khu vực nhỏ trong xe, tăng tính đa năng của thiết bị.
+R62 | C=Kẹp Chống Ngược Cực | D=Hỗ trợ bảo vệ hệ thống khi kết nối kẹp kích bình sai cực, tăng độ an toàn trong quá trình sử dụng.
+R63 | C=Tự Động Ngắt Áp Suất Chuẩn Tuyệt Đối | D=Tự động dừng bơm khi đạt mức áp suất đã cài đặt, giúp hạn chế bơm quá áp và thuận tiện khi sử dụng.
+R64 | C=Đa Năng, Sạc Điện Thoại, Laptop, iPad... | D=Có thể sử dụng như nguồn điện dự phòng để sạc các thiết bị điện tử khi cần thiết.
+R65 | C=P25
+R66 | C=Tiện lợi cho những chuyến đi xa | D=Dung lượng pin lớn giúp thiết bị có thể sử dụng nhiều lần, phù hợp mang theo xe để chủ động xử lý các tình huống phát sinh.
+R67 | C=Xử lý sự cố  lốp non, xì hơi, dễ hơn | D=Bơm điện áp suất cao giúp bổ sung hơi cho lốp ngay khi cần, thuận tiện khi đang di chuyển.
+R68 | C=Đa năng dùng được nhiều  | D=sử lý các trường hợp khác như bơm xe máy, xe đạp, bơm bóng, bơm phao...
+R69 | C=Hỗ trợ khi gặp sự cố ban đêm hoặc tìm kiếm đồ | D=Đèn LED SOS hỗ trợ chiếu sáng và phát tín hiệu khi xe gặp sự cố ở nơi thiếu ánh sáng.
+R70 | C=Làm Pin dự phòng cho những thiết bị điện tử | D=Có thể dùng để sạc điện thoại, iPad, laptop và các thiết bị tương thích khi cần nguồn điện khẩn cấp.
+R72 | C=TPMS
+R73 | C=Van Trong & Van Ngoài Tùy Chọn | D=Linh hoạt lựa chọn loại cảm biến phù hợp với nhu cầu sử dụng và kết cấu xe.
+R74 | C=Đảo Lốp Siêu Tốc 3s | D=Hỗ trợ cập nhật lại vị trí các cảm biến sau khi đảo lốp chỉ trong khoảng 3 giây, nhanh chóng và thuận tiện.
+R75 | C=Khớp Lốp, Đảo Lốp Bằng Điện Thoại | D=Hỗ trợ cập nhật và điều chỉnh vị trí cảm biến sau khi thay hoặc đảo lốp thông qua điện thoại.
+R76 | C=Tích Hợp Hiển Thị Màn Hình Xe và Smartphone | D=Theo dõi áp suất và nhiệt độ của 4 lốp trực tiếp trên màn hình xe hoặc smartphone, giúp kiểm soát tình trạng lốp dễ dàng.
+R77 | C=Cảnh Báo Rò Rỉ Khí Bằng Âm Thanh | D=Phát cảnh báo khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ, giúp người lái xử lý kịp thời.
+R78 | C=Cảnh Báo Rò Rỉ Khí Bằng Giọng Nói Tiếng Việt | D=Phát cảnh báo bằng tiếng Việt khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ khí, giúp người lái xử lý kịp thời.
+R79 | C=Tự Nạp Năng Lượng Không Cần Cắm Cáp | D=Màn hình có khả năng tự nạp năng lượng, hạn chế thao tác cắm sạc thường xuyên.
+R80 | C=Mặt Hiển Thị Số Điện Thoại Tiện Lợi | D=Hiển thị số điện thoại mặt sau, thuận tiện để người khác liên hệ khi đỗ xe.
+R81 | C=Dán Kính Chắn Gió Không Khuất Tầm Nhìn | D=Thiết kế nhỏ gọn, có thể bố trí trên kính chắn gió ở vị trí phù hợp mà không che khuất tầm nhìn
+R82 | C=Đặt Trên Mặt Taplo Xe Không Dây Tiện Lợi | D=Thiết kế màn hình nhỏ gọn, dễ đặt trên taplo và sử dụng thuận tiện mà không cần kết nối nguồn điện trực tiếp.
+R83 | C=Gắn Lỗ Chờ Chuẩn Zin | D=Thiết kế phù hợp với vị trí lỗ chờ trên xe, giúp lắp đặt gọn gàng và đồng bộ.
+
+## HTD-AP 168
+R1 | B=HTD-AP 168
+R2 | B=MÔ TẢ SẢN PHẨM 
+R3 | B=Nâng cấp kết nối Apple CarPlay & Android Auto từ có dây sang không dây, kết hợp thêm tính năng Android cho màn hình zin của xe như Youtube , Zing MP3
+R4 | B=THÔNG TIN KỸ THUẬT 
+R5 | B=Chip Allwinner H618 4 Nhân Quad-core | C=4 Nhân Cortex-A53 của ARM tiết kiệm điện năng và tối ưu nhiệt độ giúp hoạt động bền bỉ liên tục trong không gian kín. \nChip kết hợp lõi xử lý đồ họa giúp xem video mượt trên màn hình xe
+R6 | B=RAM 2GB | ROM 16GB | C=Đáp ứng vừa đủ cho các nhu cầu chạy tác vụ đơn như Youtube, GoLook, Kết nối Apple CarPlay & Android Auto
+R7 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android đóng khung sẵn các ứng dụng cho ô tô , tối ưu hiệu suất ứng dụng tối đa siêu mượt và ổn định
+R8 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R9 | B=Kết Nối Khác | C=Bluetooth 5.0\nWIFI: 2,4 GHz\nThẻ nhớ mở rộng TF 512gb\nApple CarPlay & Android Auto không dây\nCamera hành trình Golook
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R12 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Tiêu Chuẩn | C=Biến màn hình zin thành màn hình có các App giải trí (Youtube, zing mp3...) sử dụng độc lập sử dụng không cần qua điện thoại.
+R14 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R15 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Minibox giúp tận dụng màn hình hiện có
+R16 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, ..... mà không cần đến điện thoại
+R17 | B=Dẫn đường thông minh: Google Maps và Vietmap Live(pro) | C=xem trực tiếp trên màn hình zin của xe qua kết nối Apple CarPlay & Android Auto trong điện thoại
+R18 | B=Hiển thị trực tiếp camera hành trình lên màn hình xe | C=xem trực tiếp và trích xuất video của camera hành trình ngay trên màn hình zin của xe
+R19 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R20 | B=So với Android Box tiêu chuẩn  | C=Ngân sách tiết kiệm nhưng vẫn phục vụ đầy đủ tác vụ quan trọng như Apple CarPlay & Android Auto (Gọi điện, MAP, Việt Map..), \nCác tính năng giải trí cơ bản theo Box : YOUTUBE, xem CAMERA Hành trình
+R21 | B=So với các cục chuyển đổi Carplay không dây | C=Cục chuyển đổi độ bền thấp, chỉ có tác dụng truyền tín hiệu từ ĐT sang màn hình\nCục chuyển đổi phụ thuộc vào điện thoại (hết pin, hết mạng...)\nAP168 Xem youtube được, cục chuyển đổi không hỗ trợ
+R22 | B=THÔNG TIN BÁN HÀNG
+R23 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R24 | B=Bảo hành:  | C=Bảo hành 12 tháng, 1 đổi 1 trong 6 tháng
+R25 | B=Qùa tặng khuyến mãi:
+R26 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-ap-168/
+R28 | B=THÔNG TIN SƠ LƯỢC\n\nHệ điều hành Android đóng khung: Không có kho ứng dụng CH Play. Chỉ sử dụng được các ứng dụng giải trí đã được cài đặt sẵn (YouTube không quảng cáo, Zing MP3).\nKhông có GPS độc lập: Thiết bị không tích hợp module định vị GPS riêng. Để sử dụng bản đồ (Google Maps, Vietmap), người dùng bắt buộc phải kết nối Apple CarPlay/Android Auto và sử dụng tín hiệu GPS + Mạng từ điện thoại.
+R30 | B=Loại bỏ sự bất tiện của dây cáp: AP 168 giúp nâng cấp kết nối Apple CarPlay và Android Auto từ có dây sang không dây. Khách hàng có thể thực hiện gọi điện, sử dụng Google Maps hay Vietmap một cách tiện lợi, gọn gàng mà không cần cắm cáp phức tạp
+R31 | B=Giải quyết nhu cầu giải trí trên màn hình Zin mà không tốn kém: Thay vì phải tốn nhiều chi phí để thay màn hình Android (gây mất "zin" xe và bỏ đi màn hình cũ), AP 168 giúp tận dụng ngay màn hình hiện có của xe. Thiết bị cung cấp giải pháp giải trí trực tiếp qua màn hình xe với YouTube không quảng cáo và Zing MP3 mà không cần mở trên điện thoại
+R32 | B=Vượt trội hơn so với các "cục chuyển đổi CarPlay không dây" thông thường: Các cục chuyển đổi thông thường trên thị trường thường có độ bền thấp, phụ thuộc hoàn toàn vào điện thoại và không hỗ trợ xem video. AP 168 giải quyết hạn chế này bằng cách tích hợp tính năng xem YouTube trực tiếp, điều mà các cục chuyển đổi cơ bản không làm được.
+R33 | B=Quản lý camera hành trình tiện lợi: Giải quyết vấn đề khó khăn khi xem lại camera hành trình bằng cách cho phép hiển thị trực tiếp và trích xuất video của camera hành trình ngay trên màn hình zin của xe
+R34 | B=Tối ưu ngân sách: Đây là giải pháp tiết kiệm ngân sách nhất so với các dòng Android Box tiêu chuẩn, nhưng vẫn đảm bảo phục vụ đầy đủ các tác vụ quan trọng nhất (CarPlay/Android Auto, bản đồ) và các tính năng giải trí cơ bản theo Box
+
+## HTD-D12SE NEW
+R1 | E=So sánh với cục chuyển đổi Carplay không dây
+R2 | B=HTD-D12SE NEW | E=Tiêu chí | F=Cục CarPlay không dây 500k | G=Android Box HTD D12SE
+R3 | B=MÔ TẢ SẢN PHẨM  | E=Xem YouTube / Video | F=❌ Bị chặn hoàn toàn. Bạn chỉ có thể nghe nhạc. Người ngồi cạnh hoặc trẻ con muốn xem video giải trí là bất khả thi. | G=Xem mượt mà. Tải trực tiếp YouTube Premium không quảng cáo, VTV Go, Netflix từ CH Play về màn hình.
+R4 | E=Tính độc lập với Điện thoại | F=❌ Phụ thuộc 100%. Điện thoại làm hết mọi việc dẫn đường, phát nhạc nên rất nóng và cực kỳ hao pin. Bạn cầm điện thoại bước ra khỏi xe để mua nước là xe mất bản đồ. | G=Độc lập 100%. Cắm SIM 4G/5G riêng. Điện thoại của bạn hoàn toàn rảnh tay, cất trong túi quần, không lo nóng máy, không lo chai pin.
+R5 | B=THÔNG TIN KỸ THUẬT  | E=Độ chính xác Định vị (GPS) | F=❌ Phụ thuộc vào vị trí điện thoại. Nếu bạn để điện thoại ở hộc sâu, túi xách, sóng GPS bị cản sẽ gây hiện tượng lệch bản đồ, lag đường. | G=Cực kỳ chính xác. Sử dụng anten định vị rời với công nghệ Băng tần kép L1+L5, bắt sóng vệ tinh chuẩn xác từng mét để báo tốc độ.
+R6 | B=Chip Snapdragon 662 (QCM6115) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag.  | E=Bản đồ cảnh báo tốc độ | F=❌ Hạn chế. Bạn chỉ dùng được Google Maps cơ bản. Muốn dùng Vietmap Live phải mở trên điện thoại rồi chiếu lên, không dùng được tính năng bong bóng thu nhỏ. | G=Tối ưu hoàn hảo. Chạy mượt Vietmap Live bản quyền, hiển thị Widget bong bóng độc quyền (vừa mở YouTube giải trí vừa báo camera phạt nguội).
+R7 | B=RAM 4GB | ROM 64GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt | E=Độ ổn định kết nối | F=❌ Hên xui. Tầm giá 500k thường dùng chip Wi-Fi/Bluetooth đời cũ, đi vào khu vực nhiễu sóng rất dễ bị rớt kết nối, giật cục hoặc trễ tiếng khi nghe nhạc. | G=Ổn định cao. Sở hữu Dual-Band Wi-Fi (2.4GHz + 5GHz) và chip Bluetooth thế hệ mới giữ kết nối liên tục, không độ trễ.
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb\nApp Apple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...) | E=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Cao Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi | E=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R14 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box | E=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R15 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R16 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R17 | B=Trợ lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R18 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R19 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình  | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R20 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R21 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R22 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R23 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R24 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R25 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R26 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R27 | B=So với Android Box Giá Rẻ\nD12SE Vượt trội hơn rõ rệt về dộ ổn định, đa nhiệm và bền | C=Các dòng Box giá rẻ thường dùng chip Mediatek đời cũ hoặc chip vô danh của Trung Quốc. Ban đầu chạy có vẻ mượt nhưng khi đi đường dài tầm 1 - 2 tiếng, Box nóng lên rất nhanh dẫn đến hiện tượng đơ màn hình
+R28 | B=So với Android Box Cao cấp\nVừa đủ để giải trí và các nhu cầu rất cụ thể cho người lái xe, chi phí tiết kiệm | C=Không chơi game hay tác vụ nặng như xem phim 4K, xem livestream như các Box cao cấp nhưng vẫn đảm bảo đầy đủ độ mượt, không giật lag, đa nhiệm 2-3 ứng dụng. \nĐôi khi còn vượt trội hơn ở độ bền tuổi thọ sản phẩm so với một số sản phẩm cao cấp hiện nay
+R29 | B=So với đối thủ cùng phân khúc | C=Phần cứng tốt nhất trong cùng phân khúc và vượt trội hoàn toàn ở phần mềm nhờ hệ sinh thái HTD tích hợp sẵn. \nChip và Android đặt hàng tương thích hoàn hảo, sử dụng được tối ta hiệu năng của phần cứng. \nTrãi nghiệm Launcher đỉnh cao của HTD với độ mượt vượt trội, độ ổn định cao đã thành thương hiệu. \nApp độc quyền HTD Entertainment và HTD GPS
+R30 | B=THÔNG TIN BÁN HÀNG
+R31 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R32 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R33 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R34 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d12se-new/
+R35 | B=Link đối thủ | C=https://vietmap.vn/vietmap-bs10lite
+R36 | C=https://zestech.com.vn/san-pham/android-box-dx165-plus/
+R37 | C=https://icar.vn/san-pham/android-box-icar-elliview-d5-neo-2
+R38 | C=https://gotech.vn/android-box-gotech-gb4/
+R39 | C=https://wincavn.com/winca-android-box-w170
+
+## HTD-D12S PRO
+R2 | B=HTD-D12S PRO
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Snapdragon 665 (QCM6125) 8 Nhân Dual-Cluster\n | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 4GB | ROM 64GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb\nCổng HDMI Out 1080\nApp Apple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Cao Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R14 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R15 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R16 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R17 | B=Trợ lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R18 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R19 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình  | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R20 | B=Cổng Xuất Hình HDMI Out | C=- Kết nối với màn hình gối đầu phía sau, màn hình trần ô tô\n- Truyền toàn bộ nội dung giải trí (YouTube, xem phim Netflix, truyền hình) từ Android Box xuống các màn hình phụ
+R21 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R22 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R23 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại\nChia sẽ màn hình giải trí cho cả gia đình qua màn hình phụ kết nối HDMI siêu nét
+R24 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R25 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R26 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R27 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R31 | B=THÔNG TIN BÁN HÀNG
+R32 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R33 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R34 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R35 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d12s-pro/
+R36 | B=Đối thủ tham khảo | C=https://icar.vn/san-pham/android-box-icar-elliview-d5-lite-2
+R37 | C=https://vietmapvn.com/box-android-o-to/box-android-vietmap-bs10-ram4gb-x-rom64gb/
+R38 | C=https://wincavn.com/winca-android-box-w200-new
+
+## HTD-D14 ULTRA NEW
+R2 | B=HTD-D14 ULTRA NEW
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Snapdragon 680 (QCM6225) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 4GB | ROM 64GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.0 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nCổng HDMI Out 1080P\nApple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Cao Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R14 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R15 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R16 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R17 | B=Trợ lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R18 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R19 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình  | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R20 | B=Cổng Xuất Hình HDMI Out | C=- Kết nối với màn hình gối đầu phía sau, màn hình trần ô tô\n- Truyền toàn bộ nội dung giải trí (YouTube, xem phim Netflix, truyền hình) từ Android Box xuống các màn hình phụ
+R21 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R22 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R23 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R24 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R25 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R26 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R27 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R31 | B=THÔNG TIN BÁN HÀNG
+R32 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R33 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R34 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R35 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d14-ultra-new/
+R36 | B=Đối thủ tham khảo | C=https://zestech.com.vn/san-pham/android-box-dx265/
+R37 | C=https://gotech.vn/android-box-gotech-gb7/
+R38 | C=https://vietmap.vn/vietmap-bs10
+R39 | C=https://icar.vn/san-pham/android-box-icar-elliview-d5-lite-2
+
+## HTD-D15 ULTRA NEW
+R2 | B=HTD-D15 ULTRA NEW
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Snapdragon 680 (QCM6225) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 8GB | ROM 128GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.0 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nCổng HDMI Out 1080P\nApple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Cao Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R14 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R15 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R16 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R17 | B=Trợ lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R18 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R19 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình  | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R20 | B=Cổng Xuất Hình HDMI Out | C=- Kết nối với màn hình gối đầu phía sau, màn hình trần ô tô\n- Truyền toàn bộ nội dung giải trí (YouTube, xem phim Netflix, truyền hình) từ Android Box xuống các màn hình phụ
+R21 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R22 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R23 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R24 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R25 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R26 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R27 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R31 | B=THÔNG TIN BÁN HÀNG
+R32 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R33 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R34 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R35 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d15-ultra-new/
+R36 | B=Đối thủ tham khảo | C=https://zestech.com.vn/san-pham/android-box-dx300/
+R37 | C=https://gotech.vn/android-box-gotech-gb9/
+R38 | C=https://vietmap.vn/vietmap-bs10
+R39 | C=https://icar.vn/san-pham/android-box-icar-elliview-d5-premium-2
+R40 | C=https://wincavn.com/winca-android-box-w400
+
+## HTD-D14ULTRA ADAS
+R2 | B=HTD-D14 ULTRA ADAS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Snapdragon 680 (QCM6225) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 4GB | ROM 64GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nCổng HDMI Out 1080P\nApple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=Camera Độ Phân Giải 4K ULTRA HD | C=4K Ultra HD (3840 x 2160 Pixels @ 30fps) sắc nét đỉnh cao
+R12 | B=Cảm Biến Sony Starvis | C=kết hợp công nghệ WDR/HDR khử nhiễu
+R13 | B=Góc Quay 150 độ | C=Thấu kính quang học 6 lớp chống méo hình
+R14 | B=Tốc Độ Quay 30FPS
+R15 | B=Kết Nối Khác | C=GPS\nWIFI\n
+R16 | B=Thẻ Nhớ 256GB
+R17 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R18 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R19 | B=Giao Diện HTD Launcher Thuần Việt Bản Cao Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R20 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R21 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R22 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R23 | B=Trợ lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R24 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R25 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình  | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R26 | B=Cổng Xuất Hình HDMI Out | C=- Kết nối với màn hình gối đầu phía sau, màn hình trần ô tô\n- Truyền toàn bộ nội dung giải trí (YouTube, xem phim Netflix, truyền hình) từ Android Box xuống các màn hình phụ
+R27 | B=Giám Sát Đỗ Xe 24/24
+R28 | B=Định Vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R29 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R30 | B=Cảm Biến Va Chạm G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R31 | B=Hỗ Trợ Lái Xe Thông Minh ADAS | C=Cảnh Báo Va Chạm(FCW)\nCảnh Báo Lệch Làn Đường(LDW)\nNhắc Xe Phía Trước Di Chuyển(FMW)
+R32 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R33 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R34 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R35 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R36 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R37 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R38 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R39 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R43 | B=THÔNG TIN BÁN HÀNG
+R44 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R45 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R46 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R47 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d14-ultra-adas/
+
+## HTD-D15 ULTRA ADAS
+R2 | B=HTD-D15 ULTRA ADAS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=TỔNG QUAN SẢN PHẨM\nAndroid Box HTD D15 ULTRA  ADAS là sản phẩm 2 trong 1 kết hợp Android Box và Camera hành trình 2 kênh 4K tích hợp ADAS, giải pháp chuyển đổi công nghệ thế hệ mới thuộc phân khúc cận cao cấp, được thiết kế theo cơ chế Plug & Play (Cắm và Chạy) thông qua cổng giao tiếp USB-A hoặc Type-C nguyên bản của xe. \nThiết bị sở hữu khả năng chuyển hóa toàn bộ giao diện màn hình Zin nghèo nàn tính năng thành một hệ điều hành Android 13/14 chuyên dụng đa nhiệm chỉ trong vòng 10 giây và Camera hành trình 4K giải quyết mọi tình huống trên đường.\nGiải pháp này tối ưu hóa việc duy trì kết cấu cơ khí, giữ nguyên bản 100% hệ thống điện và cấu trúc taplo, đồng thời bảo toàn hoàn hảo hệ thống âm thanh gốc cùng chính sách bảo hành chính hãng từ nhà sản xuất ô tô.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Snapdragon 680 (QCM6225) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 8GB | ROM 128GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=Kết Nối Với Xe Qua Cổng USB | C=Cơ chế kết nối Plug & Play (Cắm và Chạy) không cần tháo lắp, cắt đấu dây điện hay thay đổi kết cấu màn hình zin của xe.\nTặng sẵng Cáp USB-A toType-C hoặc Type-C to Type-C
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nCổng HDMI Out 1080P\nApple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=Camera 2 Kênh 4K ULTRA HD Trước và FULL HD Sau | C=4K Ultra HD (3840 x 2160 Pixels @ 30fps), FULL HD (1920 x 1080 pixels) sắc nét đỉnh cao
+R12 | B=Cảm Biến Sony Starvis | C=kết hợp công nghệ WDR/HDR khử nhiễu
+R13 | B=Góc Quay 150 độ | C=thấu kính quang học 6 lớp chống méo hình
+R14 | B=Tốc Độ Quay 30FPS
+R15 | B=Kết Nối Khác | C=GPS\nWIFI\n
+R16 | B=Thẻ Nhớ 256GB
+R17 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R18 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R19 | B=Giao Diện HTD Launcher Thuần Việt Bản Nâng Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R20 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R21 | B=Kho Ứng Dụng CH Play | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R22 | B=GPS, GLONASS, BeiDou | C=Đều là Hệ thống Vệ tinh Dẫn đường Toàn cầu (GNSS) dùng để xác định vị trí, tốc độ và thời gian của các đối tượng \nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R23 | B=Trợ Lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R24 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R25 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R26 | B=Cổng Xuất Hình HDMI Out | C=- Kết nối với màn hình gối đầu phía sau, màn hình trần ô tô\n- Truyền toàn bộ nội dung giải trí (YouTube, xem phim Netflix, truyền hình) từ Android Box xuống các màn hình phụ
+R27 | B=Giám Sát Đỗ Xe 24/24 | C=Hỗ trợ theo dõi và ghi nhận các sự cố xảy ra xung quanh xe khi đang dừng đỗ.
+R28 | B=Định Vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R29 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R30 | B=Cảm Biến Va Chạm G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R31 | B=Hỗ Trợ Lái Xe Thông Minh ADAS | C=Cảnh Báo Va Chạm(FCW)\nCảnh Báo Lệch Làn Đường(LDW)\nNhắc Xe Phía Trước Di Chuyển(FMW)
+R32 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R33 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R34 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R35 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R36 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R37 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R38 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R39 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R43 | B=THÔNG TIN BÁN HÀNG
+R44 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R45 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R46 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R47 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d15-ultra-adas/
+
+## HTD-D10 PLUS
+R2 | B=HTD-D10 PLUS 
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Snapdragon 665 (QCM6125) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag. 
+R7 | B=RAM 4GB | ROM 64GB | C=Bảo đảm khả năng Đa nhiệm & chia đôi màn hình mượt
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng
+R9 | B=KẾT NỐI 100% CÁC LOẠI XE (CÓ DÂY & KHÔNG DÂY) | C=Kết nối với xe không dây (Apple Carplay ) \nKết nối với xe qua cổng USB (Apple Carplay và Android Auto )
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nApp Apple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Apple CarPlay & Android Auto Không Dây | C=Kết nối với điện thoại qua Apple CarPlay & Android Auto (gọi điện , google map, vietmap...)
+R13 | B=Giao Diện HTD Launcher Thuần Việt Bản Nâng Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R14 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R15 | B=Kho Ứng Dụng CH Play | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R16 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R17 | B=Trợ Lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R18 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R19 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R20 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R21 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R22 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R23 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R24 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R25 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R26 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R30 | B=THÔNG TIN BÁN HÀNG
+R31 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R32 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R33 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R34 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d10-plus/
+
+## HTD-D10 PRO
+R2 | B=HTD-D10 PRO 
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | F=Tính năng | G=Kết nối Điện thoại với xe (CarPlay) | H=Kết nối Android Box HTD D10 Pro
+R5 | B=THÔNG TIN KỸ THUẬT  | F=Bản chất hệ thống | G=Chỉ hiển thị các ứng dụng được Apple cho phép từ điện thoại lên xe. | H=Là một hệ điều hành Android 13 độc lập chạy trực tiếp trên cấu hình của Box.
+R6 | B=Snapdragon 665 (QCM6125) 8 Nhân Dual-Cluster | C=Dòng chip chuyên dụng cho ô tô có độ bền siêu cao, chiệu nhiệt cực tốt dùng liên tục không sợ hỏng hay giật lag.  | F=Xem YouTube / Netflix | G=Không được hỗ trợ (Apple chặn vì lý do an toàn khi lái xe). | H=Xem thoải mái, mượt mà nhờ kho ứng dụng CH Play (YouTube, Netflix, VTV Go...).
+R7 | B=RAM 8GB | ROM 128GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt | F=Ứng dụng Bản đồ | G=Chỉ dùng được Google Maps, Apple Maps hoặc bản đồ cơ bản. | H=Chạy được các bản đồ chuyên dụng cho ô tô như Vietmap Live có cảnh báo tốc độ, camera phạt nguội.
+R8 | B=Android 13 For Car Thuần Việt | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. Cài sẵn CH Play tải ứng dụng | F=Sử dụng Điện thoại | G=Điện thoại bị ràng buộc với xe, nhanh bị nóng máy và sụt pin do phải xử lý dữ liệu liên tục. | H=Điện thoại của bạn hoàn toàn tự do. Bạn có thể đưa máy cho người khác dùng, chơi game, lướt Facebook mà không ảnh hưởng gì đến màn hình xe.
+R9 | B=Kết Nối Với Ô Tô Không Dây (Apple CarPlay) | C=Chuyên dùng cho các xe hạng siêu sang chỉ có kết nối Carplay không dây như BMW và Mini Cooper , Rolls-Royce, Porsche... | F=Độ đa nhiệm | G=Chỉ chạy được 1 ứng dụng hiển thị (ví dụ đang xem bản đồ thì không thấy giao diện nhạc). | H=Chia đôi màn hình dễ dàng (một bên mở Vietmap cảnh báo tốc độ, một bên mở YouTube cho người bên cạnh xem).
+R10 | B=Kết Nối Khác | C=Chip Wifi thế hệ mới Dual-Band 2.4GHz + 5GHz \nDual-Bluetooth  5.1 & 4.2 \nSIM 4G - 5G\nTF 512Gb, \nApple CarPlay & Android Auto không dây\nCamera hành trình & Cảm biến Áp suất lốp
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Giao Diện HTD Launcher Thuần Việt Bản Nâng Cấp | C= - Giao diện "Đa nhiệm" cực mượt và trực quan (vừa xem MAP vừa nghe Youtube không quảng cáo vừa coi camera....) \n - Sử dụng độc lập trên màn hình zin của xe không cần điện thoại \n - Kết nối toàn bộ ứng dụng quan trọng : Áp suất lốp, cảnh báo giao thông , giải trí, điện thoại ..... vào cùng 1 nơi
+R13 | B=App HTD Entertainment & Giải Trí Không Quảng Cáo | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thông box
+R14 | B=Kho Ứng Dụng CH PLAY | C=Tải và xem YouTube, Netflix, Tiktok, VTV xem phim, Fpt trực tiếp bóng đá, ...... \nThậm chí hiển thị thông báo công việc như Email, Zalo, Facebook, SMS ...... 
+R15 | B=GPS Dual-Frequency GNSS | C=Sử dụng GPS 2 băng tầng song song giúp định vị nhanh, chính xác hơn gấp 10 lần loại truyền thống.\nTận dụng tối đa sức mạnh của các ứng dụng Bản đồ, cảnh báo giao thông, cảnh báo an toàn...
+R16 | B=Trợ Lý A.I Thuần Việt KIKI | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R17 | B=Trợ Lý Lái Xe Vietmap Plus Cài Riêng Trong Android Box | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R18 | B=Hiển Thị Camera Hành Trình Và Áp Suất Lốp Trên Màn Hình | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R19 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R20 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, 1 cục Android box giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R21 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R22 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Khi có Android Box thiết bị chạy bằng phần cứng riêng và cắm SIM 4G độc lập (tự dẫn đường, tự phát nhạc, tự kết nối internet giải trí) . Không lo bị chai pin hết pin hay nóng máy điện thoại
+R23 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R24 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R25 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R26 | B=Kết nối với ô tô không dây (Apple Carplay ) siêu mượt | C=- Độ trễ cực thấp , độ ổn định cao , đáp ứng như cầu khó tính của khách hàng xe siêu sang như BMW, Rolls-Royce, Porsche...\n- Thông số kỹ thuật khủng đáp ứng đầy đủ nhu cầu giải trí và đa nhiệm cao nhất
+R29 | B=THÔNG TIN BÁN HÀNG
+R30 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R31 | B=Bảo hành:  | C=Bảo hành 24 tháng (1 đổi 1 trong 12 tháng đầu)
+R32 | B=Qùa tặng khuyến mãi: | C=1 sim 4G 1 tháng + Vietmap live 2 năm
+R33 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-d10-pro/
+
+## HTD-C20 2K ADAS
+R2 | B=HTD-C20 2K ADAS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=Camera hành trình 2K QHD, góc quay 140°, hỗ trợ Night Vision WDR cho hình ảnh rõ nét cả ngày lẫn đêm
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Độ Phân Giải: 2K QHD | C=2K QHD (2560 × 1440P) hình ảnh chi tiết và rõ nét
+R7 | B=Góc Quay:140 độ  | C=Góc nhìn rộng, tăng khả năng bao quát và hạn chế điểm mù khi ghi hình.
+R8 | B=Tốc Độ Quay: 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R9 | B=Cảm Biến CMOS | C=Hỗ trợ ghi hình ban đêm và công nghệ WDR, giúp cân bằng sáng tốt hơn, cải thiện chi tiết hình ảnh trong điều kiện thiếu sáng hoặc chênh lệch ánh sáng.
+R10 | B=Kết Nối khác | C=GPS\nWIFI\nThẻ Nhớ 256GB
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Giám Sát Đỗ Xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định Vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm Biến Va Chạm G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hỗ Trợ Lái Xe Thông Minh ADAS Qua app | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R19 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R20 | B=Hạn chế rủi ro khi lái xe | C=Cảnh báo ADAS qua app giúp nhận diện và cảnh báo các tình huống nguy hiểm, hỗ trợ người lái chủ động xử lý.
+R21 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R22 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R23 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R24 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R28 | B=THÔNG TIN BÁN HÀNG
+R29 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R30 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R31 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R32 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c20-2k-adas/
+
+## HTD-C23 4K ADAS
+R2 | B=HTD-C23 4K ADAS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-C23 4K ADAS là camera hành trình dành cho ô tô, mang đến giải pháp ghi hình và hỗ trợ bảo vệ xe trong quá trình sử dụng. Thiết kế nhỏ gọn, dễ lắp đặt, phù hợp cho nhu cầu di chuyển hằng ngày
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Độ Phân Giải: 4K ULTRA HD | C=4K Ultra HD (3840 x 2160 Pixels @ 30fps) sắc nét đỉnh cao
+R7 | B=Tốc Độ Quay: 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R8 | B=Kết Nối Khác | C=GPS\nWIFI\nThẻ Nhớ 256GB
+R9 | B=Góc Quay:150 độ | C=Thấu kính quang học 6 lớp chống méo hình
+R10 | B=Cảm Biến: CMOS | C=kết hợp công nghệ WDR/HDR khử nhiễu
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Giám Sát Đỗ Xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định Vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm Biến Va Chạm G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hỗ Trợ Lái Xe Thông Minh ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R19 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R20 | B=Hạn chế rủi ro khi lái xe | C=Cảnh báo ADAS giúp nhận diện và cảnh báo các tình huống nguy hiểm, hỗ trợ người lái chủ động xử lý.
+R21 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R22 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R23 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R24 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R28 | B=THÔNG TIN BÁN HÀNG
+R29 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R30 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R31 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R32 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c23-4k-adas/
+
+## HTD-C23 4K DUAL ADAS
+R2 | B=HTD-C23 4K DUAL ADAS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-C23 4K DUAL ADAS là camera hành trình 2 kênh dành cho ô tô, mang đến giải pháp ghi hình, hỗ trợ lái và bảo vệ xe toàn diện. Thiết kế phù hợp cho nhu cầu sử dụng hằng ngày
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Độ Phân Giải: 4K ULTRA HD | C=4K Ultra HD (3840 x 2160 Pixels @ 30fps) sắc nét đỉnh cao
+R7 | B=Tốc Độ Quay: 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R8 | B=Kết Nối Khác | C=GPS\nWIFI\nThẻ Nhớ 256GB
+R9 | B=Góc Quay:150 độ | C=Thấu kính quang học 6 lớp chống méo hình
+R10 | B=Cảm Biến: CMOS | C=kết hợp công nghệ WDR/HDR khử nhiễu
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Giám Sát Đỗ Xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định Vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm Biến Va Chạm G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hỗ Trợ Lái Xe Thông Minh ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=Hỗ Trợ Lùi & Quan Sát Sau | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R19 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R20 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R21 | B=Hạn chế rủi ro khi lái xe | C=Cảnh báo ADAS giúp nhận diện và cảnh báo các tình huống nguy hiểm, hỗ trợ người lái chủ động xử lý.
+R22 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R23 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R24 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R25 | B=Hỗ trợ lái mới dễ quan sát khi lùi xe | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R28 | B=THÔNG TIN BÁN HÀNG
+R29 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R30 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R31 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R32 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c23-4k-dual-adas/
+R33 | B=Đối thủ tham khảo\n | C=https://vietmap.vn/vietmap-ts-2k-lite
+R34 | C=https://wincavn.com/camera-hanh-trinh-winca-c100
+R35 | C=https://70maivietnam.store/camera-hanh-trinh/camera-hanh-trinh-70mai-a510/
+
+## HTD-C25 4G
+R2 | B=HTD-C25 4G
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-C25 4G  là camera hành trình tích hợp kết nối 4G, GPS cùng hệ thống tính năng hỗ trợ an toàn và bảo vệ xe, giúp chủ xe dễ dàng theo dõi hành trình, giám sát từ xa và lưu lại bằng chứng khi cần thiết.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Độ Phân Giải: Full HD | C=FULL HD ( 1920 × 1080 pixels ) hình ảnh chi tiết và rõ nét
+R7 | B=Góc Quay:140 độ  | C=Góc nhìn rộng, tăng khả năng bao quát và hạn chế điểm mù khi ghi hình.
+R8 | B=Tốc Độ Quay 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R9 | B=Kết Nối khác | C=GPS\n4G\nThẻ Nhớ 256GB, Sim 4G
+R10 | B=Cảm Biến CMOS | C=Thu nhận hình ảnh rõ nét, hỗ trợ tái tạo màu sắc và ghi hình tốt trong nhiều điều kiện ánh sáng.
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Ghi hình đỗ xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định vị GPS và Hàng Rào Địa Lý | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm biến G-Sensor Khóa 10S | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hệ Thống Bảo vệ Xe ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=Giám Sát Từ Xa | C=Theo dõi hình ảnh và tình trạng xe từ xa thông qua kết nối 4G
+R19 | B=Đàm Thoại 2 Chiều | C=Giao tiếp từ xa với người đang ở trong xe, khi cần trao đổi hoặc kiểm tra tình trạng xe.
+R20 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R21 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R22 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R23 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R24 | B=Theo dõi và kiểm soát xe từ xa | C=GPS/4G hỗ trợ theo dõi vị trí, hành trình và giám sát xe từ xa hoặc đàm thoại với tài xế qua 4G, .
+R25 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R26 | B=THÔNG TIN BÁN HÀNG
+R27 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R28 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R29 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R30 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c25-4g/
+
+## HTD-C25 4G DUAL
+R2 | B=HTD-C25 4G DUAL
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-C25 4G DUAL là camera hành trình 2 kênh trước – sau, tích hợp kết nối 4G, GPS cùng hệ thống tính năng hỗ trợ an toàn và bảo vệ xe, giúp chủ xe dễ dàng theo dõi hành trình, giám sát từ xa và lưu lại bằng chứng khi cần thiết.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Camera 2 kênh: Trước 2K | Sau 1K | C=Camera trước: 2K QHD (2560 × 1440P) | Camera sau: Full HD 1080P (1920 × 1080P)
+R7 | B=Góc Quay:140 độ  | C=Góc nhìn rộng, tăng khả năng bao quát và hạn chế điểm mù khi ghi hình.
+R8 | B=Tốc Độ Quay 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R9 | B=Kết Nối khác | C=GPS\n4G\nThẻ Nhớ 256GB, Sim 4G
+R10 | B=Cảm Biến CMOS | C=Thu nhận hình ảnh rõ nét, hỗ trợ tái tạo màu sắc và ghi hình tốt trong nhiều điều kiện ánh sáng.
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Ghi hình đỗ xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định vị GPS và Hàng Rào Địa Lý | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm biến G-Sensor Khóa 10S | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hệ Thống Bảo vệ Xe ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=Giám Sát Từ Xa | C=Theo dõi hình ảnh và tình trạng xe từ xa thông qua kết nối 4G
+R19 | B=Đàm Thoại 2 Chiều | C=Giao tiếp từ xa với người đang ở trong xe, khi cần trao đổi hoặc kiểm tra tình trạng xe.
+R20 | B=Hỗ Trợ Lùi & Quan Sát Sau | C=Tích hợp với camera sau hỗ trợ quan sát tốt hơn khi lùi và đỗ xe. 
+R21 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R22 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R23 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R24 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R25 | B=Theo dõi và kiểm soát xe từ xa | C=GPS/4G hỗ trợ theo dõi vị trí, hành trình và giám sát xe từ xa hoặc đàm thoại với tài xế qua 4G, .
+R26 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R27 | B=Hỗ trợ lái mới dễ quan sát khi lùi xe | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R28 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R32 | B=THÔNG TIN BÁN HÀNG
+R33 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R34 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R35 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R36 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c25-4g-dual/
+R37 | B=Đối thủ tham khảo\n | C=https://vietmap.vn/vietmap-l110
+R38 | C=https://shop70mai.vn/camera-hanh-trinh-70mai-a510-ban-full-truoc-va-sau/
+
+## HTD C26 3M
+R2 | B=HTD C26 3M
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K | C=Trước 4K (3840 × 2160P) | Trong 1K (1280 × 720P) | Sau 1K (1280 × 720P) | L=Cảm biến: CMOS
+R7 | B=Góc Quay:140 độ  | C=Góc nhìn rộng, tăng khả năng bao quát và hạn chế điểm mù khi ghi hình.
+R8 | B=Tốc Độ Quay 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R9 | B=Kết nối khác: | C=GPS\nWIFI\nThẻ Nhớ 256GB | L=Khung ảnh : 25FPS
+R10 | B=Cảm biến CMOS | C=Thu nhận hình ảnh rõ nét, hỗ trợ ghi hình ổn định trong nhiều điều kiện ánh sáng. | L=Thẻ nhớ 256GB
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=- Ghi hình đỗ xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=- Định vị GPS | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=- Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=- Cảm biến G-Sensor | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=- Hệ Thống Bảo vệ Xe ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R18 | B=- Cảnh Báo Điểm Mù BSD | C=Phát hiện phương tiện trong vùng điểm mù và đưa ra cảnh báo, hỗ trợ người lái quan sát và chuyển làn an toàn hơn.
+R19 | B=- Quay Đêm Hồng Ngoại | C=Hỗ trợ ghi hình trong điều kiện thiếu sáng và ban đêm, giúp hình ảnh rõ hơn, đặc biệt khi quan sát trong cabin.
+R20 | B=- Hỗ Trợ Lùi & Quan Sát Sau | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R21 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R22 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R23 | B=Hạn chế rủi ro khi lái xe | C=Cảnh báo ADAS giúp nhận diện và cảnh báo các tình huống nguy hiểm, hỗ trợ người lái chủ động xử lý.
+R24 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R25 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R26 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R27 | B=Hỗ trợ lái mới dễ quan sát khi lùi xe | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R29 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R33 | B=THÔNG TIN BÁN HÀNG
+R34 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R35 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R36 | B=Qùa tặng khuyến mãi: | C=Thẻ nhớ tốc độ cao 32GB Class 10/3U
+R37 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/htd-c26-3m/
+R38 | B=Đối thủ tham khảo | C=https://shop70mai.vn/camera-hanh-trinh-70mai-t400/
+R39 | C=https://yuemivietnam.com/product/dash-camera-yuemi-q5/
+
+## HTD C26 Plus
+R2 | B=HTD C26 Plus
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-C26 4G là camera hành trình 3 kênh, ghi hình toàn diện trước – trong cabin – phía sau xe, kết hợp kết nối 4G giúp giám sát và kiểm soát xe từ xa. Sản phẩm được trang bị các công nghệ AI hỗ trợ lái xe như BSD, LCA, DMS, cùng khả năng ghi hình ban đêm bằng hồng ngoại, mang đến giải pháp ghi hình, cảnh báo và bảo vệ xe toàn diện trên mọi hành trình.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Camera 3 kênh: Trước 2K | Trong 1K | Sau 1K | C=Trước 2K QHD (2560 × 1440P) | Trong 1K (1280 × 720P) | Sau 1K (1280 × 720P)
+R7 | B=Góc Quay:140 độ  | C=Góc nhìn rộng, tăng khả năng bao quát và hạn chế điểm mù khi ghi hình.
+R8 | B=Tốc Độ Quay 25FPS | C=Ghi hình 25 khung hình/giây, cho chuyển động mượt và hình ảnh rõ ràng khi xe di chuyển.
+R9 | B=Kết nối khác: | C=GPS\nWIFI\n4G\nThẻ Nhớ 256GB, Sim 4G
+R10 | B=Cảm biến CMOS | C=Thu nhận hình ảnh rõ nét, hỗ trợ ghi hình ổn định trong nhiều điều kiện ánh sáng.
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=- Ghi hình đỗ xe 24/24 | C=Bảo vệ xe ngay cả khi đang đỗ, ghi lại các tác động và sự cố xảy ra xung quanh xe.
+R13 | B=Định Vị GPS Và Hàng Rào Địa Lý | C= - Tìm xe & định vị di chuyển và vận tốc của xe theo thời gian thực
+R14 | B=Ghi Hình Time-Lapse | C= 2fps khi tắt máy, tự động bảo vệ bình ắc quy xe
+R15 | B=Cảm Biến G-Sensor  | C=G-Sensor 3 trục tự động khóa video khẩn cấp khi xảy ra va chạm
+R16 | B=Hệ Thống Hỗ Trợ Lái Xe ADAS | C= - Lệch làn đường (LDWS)\n - Va chạm sớm (FCWS)\n - Xe trước di chuyển (FVSA)
+R17 | B=Hệ Thống Hỗ Trợ Chuyển Làn LCA | C=Hỗ trợ phát hiện phương tiện đang di chuyển ở khu vực bên cạnh xe khi chuyển làn, đưa ra cảnh báo để người lái chủ động quan sát và xử lý.
+R18 | B=Hệ Thống Giám Sát Người Lái DMS | C=Theo dõi trạng thái người lái, hỗ trợ phát hiện các dấu hiệu như mất tập trung, buồn ngủ hoặc không chú ý khi lái xe, từ đó đưa ra cảnh báo kịp thời.
+R19 | B=Giám Sát Từ Xa | C=Theo dõi hình ảnh và tình trạng xe từ xa thông qua kết nối 4G
+R20 | B=Đàm Thoại 2 Chiều | C=Giao tiếp từ xa với người đang ở trong xe, khi cần trao đổi hoặc kiểm tra tình trạng xe.
+R21 | B=- Cảnh Báo Điểm Mù BSD | C=Phát hiện phương tiện trong vùng điểm mù và đưa ra cảnh báo, hỗ trợ người lái quan sát và chuyển làn an toàn hơn.
+R22 | B=- Quay Đêm Hồng Ngoại | C=Hỗ trợ ghi hình trong điều kiện thiếu sáng và ban đêm, giúp hình ảnh rõ hơn, đặc biệt khi quan sát trong cabin.
+R23 | B=- Hỗ Trợ Lùi & Quan Sát Sau | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R24 | B=Ghi Âm & Chụp Ảnh | C=Tích hợp Microphone ghi âm khoang xe & Nút chụp ảnh nhanh tức thời
+R25 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R26 | B=Có bằng chứng khi xảy ra va chạm, tranh chấp | C=Ghi hình hành trình rõ nét, lưu lại hình ảnh làm bằng chứng khi xảy ra va chạm hoặc tranh chấp.
+R27 | B=Hạn chế rủi ro khi lái xe | C=Cảnh báo ADAS giúp nhận diện và cảnh báo các tình huống nguy hiểm, hỗ trợ người lái chủ động xử lý.
+R28 | B=Bảo vệ xe khi đỗ | C=Ghi hình đỗ xe 24/7, hỗ trợ ghi lại các sự cố xảy ra khi xe đang dừng/đỗ.
+R29 | B=Không lo mất bằng chứng quan trọng khi bị ghi đè | C=G-Sensor tự động khóa video khi phát hiện va chạm, hạn chế video quan trọng bị ghi đè.
+R30 | B=Tiết kiệm dung lượng nhưng vẫn theo dõi được quá trình đỗ xe | C=Ghi hình Time-Lapse, ghi lại hình ảnh theo khoảng thời gian, giúp quan sát diễn biến khi xe đỗ mà không chiếm quá nhiều dung lượng.
+R31 | B=Hỗ trợ lái mới dễ quan sát khi lùi xe | C=Hỗ trợ lùi & quan sát sau, giúp mở rộng tầm nhìn phía sau xe, hỗ trợ đỗ xe và lùi xe an toàn hơn.
+R32 | B=Hạn chế mất tập trung khi lái xe | C=DMS giám sát trạng thái người lái, hỗ trợ phát hiện dấu hiệu buồn ngủ hoặc mất tập trung và đưa ra cảnh báo.
+R33 | B=Hạn chế rủi ro khi chuyển làn | C=BSD & LCA hỗ trợ phát hiện phương tiện ở khu vực điểm mù và bên cạnh xe, cảnh báo người lái khi chuyển làn.
+R35 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R39 | B=THÔNG TIN BÁN HÀNG
+R40 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R41 | B=Bảo hành:  | C=Bảo hành 12 tháng (1 đổi 1 trong 6 tháng đầu)
+R42 | B=Qùa tặng khuyến mãi:
+R43 | B=Link sản phẩm: 
+
+## HTD-MHU MH-V5 PRO
+R2 | B=HTD-MHU MH-V5 PRO
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-MHU MH-V5 PRO là giải pháp nâng cấp dành cho xe, mang đến hệ thống giải trí và hỗ trợ lái hiện đại mà vẫn giữ nguyên màn hình zin. Sản phẩm tích hợp nhiều tính năng tiện ích, giúp việc lái xe trở nên an toàn, thuận tiện và thú vị hơn.
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Chip MT8786 8 Nhân | C=Xử lý dữ liệu nhanh và ổn định, hỗ trợ vận hành mượt mà các tính năng ghi hình, giám sát và kết nối 4G.
+R7 | B=RAM 4GB | ROM 64GB  | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt | L=Cảm biến: CMOS
+R8 | B=Android 14 | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn.  | L=Góc Quay 140
+R9 | B=Kết Nối Khác | C=Wifi 2.4G/5G, Bluetooth 5.0\nSim 4G, 3 Cổng USB, Camera 360 Sony AHD | L=Khung ảnh : 25FPS
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Tích Hợp Hệ Thống Camera 360 | C=Quan sát toàn cảnh xung quanh xe với 4 mắt cam, hỗ trợ hạn chế điểm mù và tăng độ an toàn khi di chuyển.
+R12 | B=Vietmap Live | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R13 | B=Trợ Lý Giọng Nói Kiki Auto | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R14 | B=HTD Entertainment & Giải Trí | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thống
+R15 | B=Tích Hợp Xem Áp Suất Lốp và Camera Hành Trình | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R16 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R17 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, chỉ cần bộ chuyển đổi MHU giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R18 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R19 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Thiết bị có thể tự vận hành các tính năng như dẫn đường, giải trí và kết nối internet mà không cần phụ thuộc vào điện thoại hoặc CarPlay.
+R20 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R21 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R22 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R26 | B=THÔNG TIN BÁN HÀNG
+R27 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R28 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R29 | B=Qùa tặng khuyến mãi: | C=Sim 4G 1 Tháng + Vietmap Live 2 năm 
+R30 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/mhu-mh-v5-pro/
+
+## HTD-MHU MH-V2 PRO      
+R2 | B=HTD-MHU MH-V2 PRO      
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-MHU MH-V2 PRO là bộ chuyển đổi màn hình chuẩn Zin VF3 giúp tận dụng màn hình zin để nâng cấp trải nghiệm giải trí và hỗ trợ lái. Tích hợp Android 14, Camera 360, Vietmap Live, Kiki Auto và HTD Entertainment, mang đến hệ thống tiện ích thông minh, đa nhiệm trên xe.
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Chip 8 Nhân 2.0GHz | C=Xử lý dữ liệu nhanh và ổn định, hỗ trợ thiết bị vận hành mượt mà và đáp ứng tốt các tác vụ. | L=Cảm biến: CMOS
+R7 | B=RAM 4GB | ROM 32GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt | L=Góc Quay 140
+R8 | B=Android 13 | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. 
+R9 | B=Kết Nối Khác | C=Wifi 2.4G/5G, Bluetooth 5.0\nSim 4G, 3 Cổng USB, Camera 360 Sony AHD | L=Khung ảnh : 25FPS
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Tích Hợp Hệ Thống Camera 360 | C=Quan sát toàn cảnh xung quanh xe với 4 mắt cam, hỗ trợ hạn chế điểm mù và tăng độ an toàn khi di chuyển.
+R12 | B=Vietmap Live | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R13 | B=Trợ Lý Giọng Nói Kiki Auto | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R14 | B=HTD Entertainment & Giải Trí | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thống
+R15 | B=Tích Hợp Xem Áp Suất Lốp và Camera Hành Trình | C=Kết nối camera , cảm biết áp suát lốp qua app và hiển thị trực tiếp lên màn hình trực quan toàn diện
+R16 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R17 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, chỉ cần bộ chuyển đổi MHU giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R18 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R19 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Thiết bị có thể tự vận hành các tính năng như dẫn đường, giải trí và kết nối internet mà không cần phụ thuộc vào điện thoại hoặc CarPlay.
+R20 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R21 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R22 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R26 | B=THÔNG TIN BÁN HÀNG
+R27 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R28 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R29 | B=Qùa tặng khuyến mãi: | C=Sim 4G 1 Tháng + Vietmap Live 2 năm + USB 32GB
+R30 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/mhu-mh-v2-pro/
+R31 | B=Đối thủ tham khảo | C=https://wincavn.com/man-hinh-android-s170-pro-qled-2k
+
+## HTD-MHU MH-V2 PLUS
+R2 | B=HTD-MHU MH-V2 PLUS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-MHU MH-V2 PRO là bộ chuyển đổi màn hình chuẩn Zin VF3 giúp tận dụng màn hình zin để nâng cấp trải nghiệm giải trí và hỗ trợ lái. Tích hợp Android 14, Camera lùi AHD, Vietmap Live, Kiki Auto và HTD Entertainment, mang đến hệ thống tiện ích thông minh, đa nhiệm trên xe.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip 8 Nhân 2.0GHz | C=Xử lý dữ liệu nhanh và ổn định, hỗ trợ thiết bị vận hành mượt mà và đáp ứng tốt các tác vụ.
+R7 | B=RAM 4GB | ROM 32GB | C=Bảo đảm khả năng Đa nhiệm chia đôi màn hình mượt
+R8 | B=Android 14 | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. 
+R9 | B=Kết Nối Khác | C=Wifi 2.4G/5G, Bluetooth 5.0\nSim 4G, 3 Cổng USB, Camera Lùi AHD
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Tích hợp Camera Lùi AHD Sắc Nét | C=quan sát rõ hình ảnh phía sau xe khi lùi, hỗ trợ người lái dễ dàng nhận biết chướng ngại vật và lùi, đỗ xe an toàn, thuận tiện hơn.
+R12 | B=Vietmap Live | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R13 | B=Trợ Lý Giọng Nói Kiki Auto | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R14 | B=HTD Entertainment & Giải Trí | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thống
+R15 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R16 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, chỉ cần bộ chuyển đổi MHU giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R17 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R18 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay | C=Thiết bị có thể tự vận hành các tính năng như dẫn đường, giải trí và kết nối internet mà không cần phụ thuộc vào điện thoại hoặc CarPlay.
+R19 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R20 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R21 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R25 | B=THÔNG TIN BÁN HÀNG
+R26 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R27 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R28 | B=Qùa tặng khuyến mãi: | C=Sim 4G 1 Tháng + Vietmap Live 2 năm 
+R29 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/mhu-mh-v2-plus/
+R30 | B=Đối thủ tham khảo | C=https://wincavn.com/man-hinh-dvd-android-o-to-winca-s170
+
+## HTD-MHU MH-V2 BASE
+R2 | B=HTD-MHU MH-V2 BASE
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-MHU MH-V2 BASE là bộ chuyển đổi màn hình giúp nâng cấp trải nghiệm trên xe mà vẫn tận dụng màn hình và hệ thống âm thanh zin. Thiết bị tích hợp Android 14, Camera lùi AHD, Vietmap Live, Kiki Auto và HTD Entertainment, mang đến trải nghiệm giải trí, dẫn đường và hỗ trợ lái tiện lợi hơn trên mọi hành trình
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Chip 8 Nhân 2.0GHz | C=Xử lý dữ liệu nhanh và ổn định, hỗ trợ thiết bị vận hành mượt mà và đáp ứng tốt các tác vụ. | L=Cảm biến: CMOS
+R7 | B=RAM 3GB | ROM 32GB | C=Đa nhiệm ổn định, không gian lưu trữ cho ứng dụng và dữ liệu, giúp thiết bị vận hành mượt mà. | L=Góc Quay 140
+R8 | B=Android 14 | C=Phiên bản Android chuyên dùng cho ô tô, mượt hơn, thông minh hơn. 
+R9 | B=Kết Nối Khác | C=Wifi 2.4G/5G, Bluetooth 5.0 \nSim 4G, 3 Cổng USB, Camera Lùi AHD | L=Khung ảnh : 25FPS
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Tích hợp Camera Lùi AHD Sắc Nét | C=quan sát rõ hình ảnh phía sau xe khi lùi, hỗ trợ người lái dễ dàng nhận biết chướng ngại vật và lùi, đỗ xe an toàn, thuận tiện hơn.
+R12 | B=Vietmap Live | C=- Không cần mở điện thoại, chạy độc lập không lo trễ dữ liệu hoặc hết pin điện thoại\n- Cảnh báo giao thông bằng giọng nói (phạt nguội, tốc độ, biển báo biển cấm....) \n- Cảnh báo và chỉ đường theo mật độ giao thông thời gian thực (đèn đỏ, kẹt xe...)
+R13 | B=Trợ Lý Giọng Nói Kiki Auto | C=Bật trực tiếp bằng nút trên vô lăng. Ra lệnh bằng tiếng Việt tự nhiên, hiểu được giọng vùng miền. Hiểu ngữ cảnh, hiểu tiếng lóng thông dụng, độ nhạy mạnh giúp giao tiếp tự nhiên chứ không cần gò giọng cho chính xác\nMở ứng dụng rãnh tay bằng giọng nói như : \n - Gọi điện\n - Mở ứng dụng giải trí (Youtube, Nhạc, đọc báo...) , \n - Mở bản đồ tìm và đường....
+R14 | B=HTD Entertainment & Giải Trí | C=YouTube không quảng cáo, Zing Mp3 cài đặt sẵn trong hệ thống
+R15 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R16 | B=Không tốn chi phí thay màn hình | C=Thay vì gắn thêm màn Android và bỏ màn củ và mất zin xe, chỉ cần bộ chuyển đổi MHU giúp tận dụng màn hình và hệ thống âm thanh của xe hiện có
+R17 | B=Giải trí trực tiếp qua màn hình xe | C=Youtube không quảng cáo , Zing MP3 nghe nhạc, Kho CH Play khổng lồ ..... mà không cần đến điện thoại
+R18 | B=Sử dụng độc lập không phụ thuộc vào Điện thoại & Carplay
+R19 | B=All in One ứng dụng đa nhiệm trên 1 màn hình | C=Camera hành trình , Áp suất lốp, Cảnh báo giao thông .... hiển thị trên cùng 1 màn hình , trực quan và bao quát
+R20 | B=Định vị và kiểm soát xe dịch vụ cực tốt | C=Giám sát hành trình thời gian thực\nKiểm soát hành vi tài xế (Tránh bị phạt nguội)\nXem lại lịch sử di chuyển và Điểm dừng đỗ
+R21 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R25 | B=THÔNG TIN BÁN HÀNG
+R26 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R27 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R28 | B=Qùa tặng khuyến mãi: | C=Sim 4G 1 Tháng + Vietmap Live 2 năm 
+R29 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/mhu-mh-v2-base/
+R30 | B=Đối thủ tham khảo | C=https://wincavn.com/man-hinh-android-s150-qled
+
+## HTD-ODO 01-VF3 PLUS
+R2 | B=HTD-ODO 01-VF3 PLUS
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-ODO 01-VF3 PLUS là màn hình ODO thiết kế chuẩn zin cho VinFast VF3, sở hữu màn hình OLED 10.3 inch sắc nét, giúp hiển thị trực quan các thông số vận hành và dữ liệu quan trọng của xe. Sản phẩm kết nối trực tiếp với hệ thống CANBUS, hỗ trợ cập nhật thông tin theo thời gian thực, đồng thời tích hợp nhiều tiện ích như Apple CarPlay & Android Auto không dây, Google Maps/Vietmap Live, camera quan sát và hiển thị áp suất – nhiệt độ lốp.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Màn OLED 10.3 Inch | C=hiển thị hình ảnh sắc nét, màu sắc sống động và dễ quan sát các thông tin khi lái xe.
+R7 | B=Kết Nối Khác | C=Wi-Fi Băng Tần Kép 2.4GHz / 5.0GHz & Bluetooth 5.0
+R8 | B=Cảm Ứng & Update OTA | C=Hỗ trợ cập nhật phần mềm OTA (Over The Air) trực tiếp, không cần tháo thiết bị để cập nhật.
+R9 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R10 | B=Chuẩn Zin VinFast VF3 | C=vừa vặn, đồng bộ với nội thất và hạn chế ảnh hưởng đến kết cấu nguyên bản của xe.
+R11 | B=Tích Hợp Xem Camera Quan Sát | C=Cho phép hiển thị hình ảnh từ camera quan sát trên màn hình
+R12 | B=Đồng Bộ Canbus Thời Gian Thực | C=Kết nối với hệ thống CANBUS của xe để đọc và hiển thị dữ liệu xe theo thời gian thực
+R13 | B=Hỗ Trợ Apple CarPlay Không Dây & Android Auto Không Dây | C=Kết nối điện thoại xem map ngay trên màn hình odo
+R14 | B=Tùy chỉnh 12 màu sắc khác nhau | C=đa dạng màu nền với 12 giao diện 
+R15 | B=Bản Đồ Google Maps / Vietmap Live Qua Điện Thoại | C=Hỗ trợ sử dụng các ứng dụng bản đồ trên điện thoại và hiển thị thông tin dẫn đường trực tiếp trên màn hình.
+R16 | B=Hiển Thị Đầy Đủ Thông Số Xe | C=Hiển thị các thông tin cần thiết của xe như tốc độ, quãng đường và các dữ liệu vận hành được hỗ trợ thông qua CANBUS.
+R17 | B=Tích Hợp Xem Áp Suất Lốp và camera cập lề | C=Hiển thị thông tin áp suất và nhiệt độ lốp trên màn hình, giúp người lái dễ dàng theo dõi tình trạng 4 bánh và camera cập lề
+R18 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R19 | B=Theo dõi thông tin xe dễ dàng hơn | C=Màn OLED 10.3 inch hiển thị trực quan các thông số vận hành, giúp người lái dễ quan sát khi đang di chuyển.
+R20 | B=Chủ động kiểm soát tình trạng lốp | C=Tích hợp hiển thị áp suất và nhiệt độ lốp, giúp người lái nhanh chóng phát hiện những bất thường.
+R21 | B=Dễ dàng sử dụng bản đồ và các tính năng trên điện thoại | C=Hỗ trợ Apple CarPlay không dây & Android Auto không dây, cho phép sử dụng Google Maps/Vietmap Live trực tiếp trên màn hình.
+R22 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R26 | B=THÔNG TIN BÁN HÀNG
+R27 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R28 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R29 | B=Qùa tặng khuyến mãi:
+R30 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/odo-01-vf3-plus/
+
+## HTD-ODO 01-VF3 BASE
+R2 | B=HTD-ODO 01-VF3 BASE
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-ODO 01-VF3 BASE là màn hình ODO thiết kế chuẩn zin cho VinFast VF3, sở hữu màn hình OLED 10.3 inch sắc nét, giúp hiển thị trực quan các thông số vận hành và dữ liệu quan trọng của xe. Sản phẩm kết nối trực tiếp với hệ thống CANBUS, hỗ trợ cập nhật thông tin theo thời gian thực, đồng thời tích hợp nhiều tiện ích như Apple CarPlay & Android Auto không dây, Google Maps/Vietmap Live, camera quan sát và hiển thị áp suất – nhiệt độ lốp.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Màn OLED 10.3 Inch | C=hiển thị hình ảnh sắc nét, màu sắc sống động và dễ quan sát các thông tin khi lái xe.
+R7 | B=Kết Nối Khác | C=Wi-Fi Băng Tần Kép 2.4GHz / 5.0GHz & Bluetooth 5.0
+R8 | B=Cảm Ứng & Update OTA | C=Hỗ trợ cập nhật phần mềm OTA (Over The Air) trực tiếp, không cần tháo thiết bị để cập nhật.
+R9 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R10 | B=Chuẩn Zin VinFast VF3 | C=vừa vặn, đồng bộ với nội thất và hạn chế ảnh hưởng đến kết cấu nguyên bản của xe.
+R11 | B=Đồng Bộ Canbus Thời Gian Thực | C=Kết nối với hệ thống CANBUS của xe để đọc và hiển thị dữ liệu xe theo thời gian thực
+R12 | B=Hỗ Trợ Apple CarPlay Không Dây & Android Auto Không Dây | C=Kết nối điện thoại xem map ngay trên màn hình odo
+R13 | B=Tùy chỉnh 12 màu sắc khác nhau | C=đa dạng màu nền với 12 giao diện 
+R14 | B=Bản Đồ Google Maps / Vietmap Live Qua Điện Thoại | C=Hỗ trợ sử dụng các ứng dụng bản đồ trên điện thoại và hiển thị thông tin dẫn đường trực tiếp trên màn hình.
+R15 | B=Hiển Thị Đầy Đủ Thông Số Xe | C=Hiển thị các thông tin cần thiết của xe như tốc độ, quãng đường và các dữ liệu vận hành được hỗ trợ thông qua CANBUS.
+R16 | B=Tích Hợp Xem Áp Suất Lốp và camera cập lề | C=Hiển thị thông tin áp suất và nhiệt độ lốp trên màn hình, giúp người lái dễ dàng theo dõi tình trạng 4 bánh và camera cập lề
+R17 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R18 | B=Theo dõi thông tin xe dễ dàng hơn | C=Màn OLED 10.3 inch hiển thị trực quan các thông số vận hành, giúp người lái dễ quan sát khi đang di chuyển.
+R19 | B=Chủ động kiểm soát tình trạng lốp | C=Tích hợp hiển thị áp suất và nhiệt độ lốp, giúp người lái nhanh chóng phát hiện những bất thường.
+R20 | B=Dễ dàng sử dụng bản đồ và các tính năng trên điện thoại | C=Hỗ trợ Apple CarPlay không dây & Android Auto không dây, cho phép sử dụng Google Maps/Vietmap Live trực tiếp trên màn hình.
+R21 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R25 | B=THÔNG TIN BÁN HÀNG
+R26 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R27 | B=Bảo hành:  | C=Bảo hành 24 tháng: 1 đổi 1 trong thời gian 12 tháng đầu
+R28 | B=Qùa tặng khuyến mãi:
+R29 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/odo-01-vf3-base/
+
+## HTD-Gương Điện G1-VF3
+R2 | B=HTD-Gương Điện G1-VF3
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-Gương Điện G1-VF3 là bộ gương điện nâng cấp dành riêng cho VinFast VF3, thiết kế chuẩn form zin, giúp tăng sự tiện lợi và an toàn khi sử dụng. Tích hợp chỉnh điện 4 hướng, gập gương tự động, sấy gương, LED xi-nhan và cổng BSD, mang đến trải nghiệm quan sát và điều khiển gương thuận tiện hơn.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=LED Xi-Nhan | C=Tích hợp đèn LED xi-nhan, giúp tăng khả năng nhận diện khi chuyển hướng và tạo diện mạo hiện đại cho xe.
+R7 | B=Điện Áp Hoạt Động DC 12V | C=Sử dụng nguồn điện DC 12V tương thích với hệ thống điện trên xe.
+R8 | B=Nhựa ABS Nguyên Sinh Cao Cấp | C=Chất liệu ABS nguyên sinh có độ bền cao, chắc chắn và phù hợp với môi trường sử dụng trên ô tô.
+R9 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R10 | B=Chuẩn Zin VinFast VF3 | C=Thiết kế theo form xe VF3, đảm bảo tính đồng bộ và vừa vặn khi lắp đặt.
+R11 | B=Chỉnh Điện 4 Hướng | C=Cho phép điều chỉnh mặt gương theo 4 hướng bằng nút điều khiển điện
+R12 | B=Gập Gương Tự Động | C=Hỗ trợ gập gương thuận tiện, giúp hạn chế va quẹt khi đỗ xe hoặc di chuyển trong không gian hẹp.
+R13 | B=Sấy Gương Đi Mưa | C=làm khô và hạn chế đọng nước trên bề mặt gương khi trời mưa, giúp duy trì tầm nhìn phía sau.
+R14 | B=Nút Chỉnh Điện Giúp Đóng, Mở Gương Tiện Lợi | C=Điều khiển đóng/mở gương nhanh chóng bằng nút bấm, thuận tiện trong quá trình sử dụng.
+R15 | B=Tích Hợp Sẵn Cổng Cảnh Báo Điểm Mù BSD | C=Tích hợp sẵn cổng kết nối BSD, thuận tiện nâng cấp thêm hệ thống cảnh báo điểm mù cho xe.
+R16 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R17 | B=Tầm nhìn tốt hơn khi trời mưa | C=Chức năng sấy gương giúp hạn chế đọng nước, hỗ trợ quan sát phía sau rõ ràng hơn.
+R18 | B=Thuận tiện khi đóng/mở gương | C=Tính năng gập gương tự động giúp thao tác nhanh chóng, đặc biệt khi đỗ xe hoặc di chuyển trong không gian hẹp.
+R19 | B=Tăng khả năng nhận diện khi chuyển hướng | C=LED xi-nhan tích hợp trên gương giúp phương tiện xung quanh dễ nhận biết tín hiệu chuyển hướng.
+R20 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R24 | B=THÔNG TIN BÁN HÀNG
+R25 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R26 | B=Bảo hành:  | C=Bảo hành chính hãng: 12 Tháng (1 đổi 1 trong 6 tháng)
+R27 | B=Qùa tặng khuyến mãi:
+R28 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/g1-vf3/
+
+## HTD-TP D22
+R2 | B=HTD-TP D22
+R3 | B=MÔ TẢ SẢN PHẨM 
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Infineon Đức | C=Đo và truyền dữ liệu áp suất ổn định, hỗ trợ độ chính xác cao.
+R7 | B=Dung Tích Pin 140mAh | C=Thời gian sử dụng lâu, hạn chế thay pin thường xuyên.
+R8 | B=Hỗ Trợ Bluetooth 5.0 | C=Kết nối Bluetooth 5.0 giúp truyền dữ liệu từ cảm biến đến thiết bị hiển thị/điện thoại nhanh chóng và ổn định.
+R9 | B=Tiêu Chuẩn Chống Nước & Bụi IP68 | C=Khả năng chống bụi và nước cao, phù hợp với môi trường sử dụng ngoài trời và điều kiện vận hành trên bánh xe.
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Van Trong & Van Ngoài Tùy Chọn | C=Linh hoạt lựa chọn loại cảm biến phù hợp với nhu cầu sử dụng và kết cấu xe.
+R12 | B=Cảnh Báo Rò Rỉ Khí Bằng Giọng Nói Tiếng Việt | C=Phát cảnh báo bằng tiếng Việt khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ khí, giúp người lái xử lý kịp thời.
+R13 | B=Đảo Lốp Siêu Tốc 3s | C=Hỗ trợ cập nhật lại vị trí các cảm biến sau khi đảo lốp chỉ trong khoảng 3 giây, nhanh chóng và thuận tiện.
+R14 | B=Tích Hợp Hiển Thị Màn Hình Xe và Smartphone | C=Theo dõi áp suất và nhiệt độ của 4 lốp trực tiếp trên màn hình xe hoặc smartphone, giúp kiểm soát tình trạng lốp dễ dàng.
+R17 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R18 | B=Chủ động kiểm soát tình trạng 4 lốp | C=Theo dõi áp suất và nhiệt độ từng lốp, giúp người lái nắm bắt tình trạng lốp trong quá trình di chuyển.
+R19 | B=Phát hiện sớm tình trạng xì hoặc rò rỉ lốp | C=Cảnh báo bằng giọng nói tiếng Việt khi phát hiện áp suất bất thường hoặc có dấu hiệu rò rỉ, giúp xử lý kịp thời.
+R20 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R21 | B=Bảo vệ và kéo dài tuổi thọ lốp | C=Duy trì áp suất phù hợp giúp lốp mòn đều hơn và hạn chế tình trạng sử dụng lốp sai áp suất.
+R22 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R23 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R27 | B=THÔNG TIN BÁN HÀNG
+R28 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R29 | B=Bảo hành:  | C= Bảo hành 24 tháng (1 đổi 1 trong thời gian 12 tháng nếu phát sinh lỗi từ nhà sản xuất).
+R30 | B=Qùa tặng khuyến mãi:
+R31 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/tpms-tp-d22/
+
+## HTD-TP D23
+R2 | B=HTD-TP D23
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-TP D23 là bộ cảm biến áp suất giúp người lái theo dõi chính xác tình trạng 4 lốp trong suốt hành trình qua mặt màn hình được gắn trực tiếp vào lỗ lờ nguyên bản của xe. Với cảm biến van trong, Bluetooth 5.0, chip Infineon Đức và khả năng hiển thị trên màn hình xe & smartphone, sản phẩm giúp chủ động phát hiện bất thường, tăng an toàn và bảo vệ lốp hiệu quả hơn.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Infineon Đức | C=Chip cảm biến chất lượng cao, hỗ trợ đo và truyền dữ liệu áp suất, nhiệt độ lốp ổn định.
+R7 | B=Hỗ Trợ Bluetooth 5.0 | C=Kết nối Bluetooth 5.0 giúp truyền dữ liệu từ cảm biến đến thiết bị hiển thị/điện thoại nhanh chóng và ổn định.
+R8 | B=Màn Hình LED Kỹ Thuật Số Sắc Nét | C=Hiển thị trực quan thông tin áp suất và nhiệt độ của từng lốp, dễ dàng quan sát khi lái xe.
+R9 | B=Tiêu Chuẩn Chống Nước & Bụi IP68 | C=Khả năng chống bụi và nước cao, phù hợp với môi trường sử dụng ngoài trời và điều kiện vận hành trên bánh xe.
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Van Trong Chuẩn Xác | C=Cảm biến lắp bên trong lốp, đo trực tiếp thông số và hạn chế tác động từ môi trường bên ngoài.
+R12 | B=Gắn Lỗ Chờ Chuẩn Zin | C=Thiết kế phù hợp với vị trí lỗ chờ trên xe, giúp lắp đặt gọn gàng và đồng bộ.
+R13 | B=Cảnh Báo Rò Rỉ Khí Bằng Âm Thanh | C=Phát cảnh báo khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ, giúp người lái xử lý kịp thời.
+R14 | B=Khớp Lốp, Đảo Lốp Bằng Điện Thoại | C=Hỗ trợ cập nhật và điều chỉnh vị trí cảm biến sau khi thay hoặc đảo lốp thông qua điện thoại.
+R15 | B=Đảo Lốp Siêu Tốc 3s | C=Hỗ trợ cập nhật lại vị trí các cảm biến sau khi đảo lốp chỉ trong khoảng 3 giây, nhanh chóng và thuận tiện.
+R16 | B=Tích Hợp Hiển Thị Màn Hình Xe và Smartphone | C=Theo dõi áp suất và nhiệt độ của 4 lốp trực tiếp trên màn hình xe hoặc smartphone, giúp kiểm soát tình trạng lốp dễ dàng.
+R18 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R19 | B=Chủ động kiểm soát tình trạng 4 lốp | C=Theo dõi áp suất và nhiệt độ từng lốp, giúp người lái nắm bắt tình trạng lốp trong quá trình di chuyển.
+R20 | B=Phát hiện sớm tình trạng xì hoặc rò rỉ lốp | C=Cảnh báo bằng giọng nói tiếng Việt khi phát hiện áp suất bất thường hoặc có dấu hiệu rò rỉ, giúp xử lý kịp thời.
+R21 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R22 | B=Bảo vệ và kéo dài tuổi thọ lốp | C=Duy trì áp suất phù hợp giúp lốp mòn đều hơn và hạn chế tình trạng sử dụng lốp sai áp suất.
+R23 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R25 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R29 | B=THÔNG TIN BÁN HÀNG
+R30 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R31 | B=Bảo hành:  | C= Bảo hành 36 tháng (1 đổi 1 trong thời gian 18 tháng nếu phát sinh lỗi từ nhà sản xuất).
+R32 | B=Qùa tặng khuyến mãi:
+R33 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/tpms-tp-d23/
+R34 | B=Đối thủ tham khảo | C=https://gotech.vn/cam-bien-ap-suat-lop-gotech-a4b/
+R35 | C=https://icar.vn/san-pham/cam-bien-ap-suat-lop-icar-ellisafe-c399-danh-rieng-cho-toyota
+R36 | C=https://wincavn.com/ap-suat-lop-a600
+
+## HTD-TP D24
+R2 | B=HTD-TP D24
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-TP D24 là bộ cảm biến áp suất lốp giúp người lái theo dõi tình trạng 4 lốp trực quan và chủ động hơn. Thiết kế tiện lợi với sạc năng lượng mặt trời, màn hình LCD chống lóa, cảnh báo bằng giọng nói tiếng Việt và hiển thị số điện thoại, mang đến trải nghiệm sử dụng an toàn, tiện lợi trên mọi hành trình.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Chip Infineon Đức | C=Chip cảm biến chất lượng cao, hỗ trợ đo và truyền dữ liệu áp suất, nhiệt độ lốp ổn định.
+R7 | B=Hỗ Trợ Bluetooth 5.0 | C=Kết nối Bluetooth 5.0 giúp truyền dữ liệu từ cảm biến đến thiết bị hiển thị/điện thoại nhanh chóng và ổn định.
+R8 | B=Sạc Năng Lượng Mặt Trời | C=Tận dụng ánh sáng mặt trời để bổ sung năng lượng cho màn hình, hạn chế phải sạc bằng cáp thường xuyên.
+R9 | B=Màn Hình LCD Màu FSTN Chống Lóa | C=Màn hình màu hiển thị rõ thông tin áp suất và nhiệt độ, hạn chế chói sáng khi quan sát dưới ánh nắng.
+R10 | B=Tiêu Chuẩn Chống Nước & Bụi IP68 | C=Khả năng chống bụi và nước cao, phù hợp với môi trường sử dụng ngoài trời và điều kiện vận hành trên bánh xe.
+R11 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R12 | B=Van Trong & Van Ngoài Tùy Chọn | C=Linh hoạt lựa chọn loại cảm biến phù hợp với nhu cầu lắp đặt và dòng xe.
+R13 | B=Đặt Trên Mặt Taplo Xe Không Dây Tiện Lợi | C=Thiết kế màn hình nhỏ gọn, dễ đặt trên taplo và sử dụng thuận tiện mà không cần kết nối nguồn điện trực tiếp.
+R14 | B=Tự Nạp Năng Lượng Không Cần Cắm Cáp | C=Màn hình có khả năng tự nạp năng lượng, hạn chế thao tác cắm sạc thường xuyên.
+R15 | B=Cảnh Báo Rò Rỉ Khí Bằng Giọng Nói Tiếng Việt | C=Phát cảnh báo bằng tiếng Việt khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ, giúp người lái xử lý kịp thời.
+R16 | B=Đảo Lốp Siêu Tốc 3s | C=Hỗ trợ cập nhật lại vị trí các cảm biến sau khi đảo lốp chỉ trong khoảng 3 giây, nhanh chóng và thuận tiện.
+R17 | B=Mặt Hiển Thị Số Điện Thoại Tiện Lợi | C=Hiển thị số điện thoại mặt sau, thuận tiện để người khác liên hệ khi đỗ xe.
+R18 | B=Tự Động Bật/Tắt Thông Minh | C=Theo dõi áp suất và nhiệt độ của 4 lốp trực tiếp trên màn hình xe hoặc smartphone, giúp kiểm soát tình trạng lốp dễ dàng.
+R19 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R20 | B=Chủ động kiểm soát tình trạng 4 lốp | C=Theo dõi áp suất và nhiệt độ từng lốp, giúp người lái nắm bắt tình trạng lốp trong quá trình di chuyển.
+R21 | B=Phát hiện sớm tình trạng xì hoặc rò rỉ lốp | C=Cảnh báo bằng giọng nói tiếng Việt khi phát hiện áp suất bất thường hoặc có dấu hiệu rò rỉ, giúp xử lý kịp thời.
+R22 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R23 | B=Bảo vệ và kéo dài tuổi thọ lốp | C=Duy trì áp suất phù hợp giúp lốp mòn đều hơn và hạn chế tình trạng sử dụng lốp sai áp suất.
+R24 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R25 | B=Tiết kiệm hơn với pin năng lượng mặt trời | C=Màn hình tự bổ sung năng lượng khi có ánh sáng, giúp giảm thao tác cắm sạc thường xuyên.
+R26 | B=Dễ dàng liên hệ khi đỗ xe | C=Mặt sau có thể hiển thị số điện thoại, giúp người khác nhanh chóng liên hệ với chủ xe khi cần thông báo hoặc hỗ trợ.
+R27 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R31 | B=THÔNG TIN BÁN HÀNG
+R32 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R33 | B=Bảo hành: 
+R34 | B=Qùa tặng khuyến mãi:
+R35 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/tpms-tp-d24/
+R36 | B=Đối thủ tham khảo | C=https://gotech.vn/cam-bien-ap-suat-lop-gotech-a4s/
+R37 | C=https://icar.vn/san-pham/he-thong-cam-bien-ap-suat-lop-nang-luong-mat-troi-tn402-co-man-hinh
+R38 | C=https://wincavn.com/ap-suat-lop-a300
+
+## HTD-TP D26G
+R2 | B=HTD-TP D26G
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-TP D26G là bộ cảm biến áp suất lốp giúp người lái chủ động theo dõi tình trạng 4 lốp trong suốt hành trình qua mặt màn hình được dán ở kính lái. Thiết kế tiện lợi với màn hình hiển thị trực quan, cảm biến van trong/van ngoài tùy chọn, cảnh báo rò rỉ khí và đảo lốp nhanh 3 giây, giúp kiểm soát áp suất lốp dễ dàng và an tâm hơn khi di chuyển.
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Chip Infineon Đức | C=Chip cảm biến chất lượng cao, hỗ trợ đo và truyền dữ liệu áp suất, nhiệt độ lốp ổn định. | L=Cảm biến: CMOS
+R7 | B=Hỗ Trợ Bluetooth 5.0 | C=Kết nối Bluetooth 5.0 giúp truyền dữ liệu từ cảm biến đến thiết bị hiển thị/điện thoại nhanh chóng và ổn định.
+R8 | B=Màn Hình LED Kỹ Thuật Số Sắc Nét | C=Hiển thị rõ ràng các thông số áp suất và nhiệt độ của từng lốp, giúp người lái dễ dàng theo dõi và phát hiện bất thường. | L=Góc Quay 140
+R9 | B=Tiêu Chuẩn Chống Nước & Bụi IP68 | C=Khả năng chống bụi và nước cao, phù hợp với môi trường sử dụng ngoài trời và điều kiện vận hành trên bánh xe.
+R10 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R11 | B=Van Trong & Van Ngoài Tùy Chọn | C=Linh hoạt lựa chọn loại cảm biến phù hợp với nhu cầu lắp đặt và dòng xe.
+R12 | B=Màn Hình Xoay Chiều Linh Hoạt | C=Có thể điều chỉnh hướng hiển thị, giúp người lái dễ quan sát thông tin áp suất và nhiệt độ lốp.
+R13 | B=Dán Kính Chắn Gió Không Khuất Tầm Nhìn | C=Thiết kế nhỏ gọn, có thể bố trí trên kính chắn gió ở vị trí phù hợp mà không che khuất tầm nhìn
+R14 | B=Cảnh Báo Rò Rỉ Khí Bằng Âm Thanh | C=Phát cảnh báo bằng tiếng Việt khi phát hiện áp suất lốp bất thường hoặc có dấu hiệu rò rỉ, giúp người lái xử lý kịp thời.
+R15 | B=Đảo Lốp Siêu Tốc 3s | C=Hỗ trợ cập nhật lại vị trí các cảm biến sau khi đảo lốp chỉ trong khoảng 3 giây, nhanh chóng và thuận tiện.
+R16 | B=Tự Bật Khi Xe Rung/Chuyển Động, Tự Ngủ Sau 2 Phút | C=Tự động kích hoạt khi xe bắt đầu di chuyển và chuyển sang chế độ ngủ khi xe dừng, giúp tiết kiệm năng lượng.
+R17 | B=Tích Hợp Hiển Thị Màn Hình Xe Và Smartphone | C=Theo dõi áp suất và nhiệt độ của 4 lốp trực tiếp trên màn hình xe hoặc smartphone, giúp kiểm soát tình trạng lốp dễ dàng.
+R18 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R19 | B=Chủ động kiểm soát tình trạng 4 lốp | C=Theo dõi áp suất và nhiệt độ từng lốp, giúp người lái nắm bắt tình trạng lốp trong quá trình di chuyển.
+R20 | B=Phát hiện sớm tình trạng xì hoặc rò rỉ lốp | C=Cảnh báo bằng giọng nói tiếng Việt khi phát hiện áp suất bất thường hoặc có dấu hiệu rò rỉ, giúp xử lý kịp thời.
+R21 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R22 | B=Bảo vệ và kéo dài tuổi thọ lốp | C=Duy trì áp suất phù hợp giúp lốp mòn đều hơn và hạn chế tình trạng sử dụng lốp sai áp suất.
+R23 | B=Tăng độ an toàn khi lái xe | C=Giúp người lái duy trì áp suất lốp phù hợp, hạn chế các rủi ro do lốp quá non hoặc quá căng.
+R24 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R28 | B=THÔNG TIN BÁN HÀNG
+R29 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R30 | B=Bảo hành: 
+R31 | B=Qùa tặng khuyến mãi:
+R32 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/tpms-tp-d26g/
+R33 | B=Đối thủ tham khảo | C=https://gotech.vn/cam-bien-ap-suat-lop-gotech-a4g/
+R34 | C=https://icar.vn/san-pham/cam-bien-ap-suat-lop-icar-ellisafe-c340
+R35 | C=https://wincavn.com/ap-suat-lop-a500
+
+## HTD-PK026
+R2 | B=HTD-PK026
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=HTD-PK026 là thiết bị đa năng tích hợp kích bình ắc quy, bơm lốp và sạc dự phòng, giúp chủ động xử lý các tình huống thường gặp trên xe. Với pin 12.000mAh, dòng Peak 2000A và áp suất tối đa 160 PSI, sản phẩm là giải pháp tiện lợi để mang theo trên mọi hành trình.
+R5 | B=THÔNG TIN KỸ THUẬT  | L=Camera 3 kênh: Trước 4K | Trong 1K | Sau 1K
+R6 | B=Dung Lượng Pin 12.000 mAh | C=Dung lượng pin lớn, hỗ trợ kích bình, bơm lốp và cấp nguồn cho các thiết bị trong những tình huống cần thiết. | L=Cảm biến: CMOS
+R7 | B=Peak 2000A | C=Kích nổ ắc quy nhanh chóng khi xe gặp tình trạng hết bình.
+R8 | B=Áp Suất Tối Đa 160 PSI | C=Đáp ứng nhu cầu bơm lốp ô tô, xe máy và nhiều loại vật dụng khác. | L=Góc Quay 140
+R9 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R10 | B=Kích Bình Ắc Quy 15 Lần | C=Hỗ trợ kích bình nhiều lần sau mỗi lần sạc đầy, thuận tiện sử dụng khi di chuyển xa.
+R11 | B=Đèn LED Cứu Hộ SOS | C=Tích hợp đèn LED hỗ trợ chiếu sáng và phát tín hiệu SOS khi xe gặp sự cố vào ban đêm hoặc nơi thiếu ánh sáng.
+R12 | B=Tích Hợp Chức Năng Thổi Bụi Vệ Sinh | C=Có thể sử dụng để thổi bụi và vệ sinh các khu vực nhỏ trong xe, tăng tính đa năng của thiết bị.
+R13 | B=Kẹp Chống Ngược Cực | C=Hỗ trợ bảo vệ hệ thống khi kết nối kẹp kích bình sai cực, tăng độ an toàn trong quá trình sử dụng.
+R14 | B=Tự Động Ngắt Áp Suất Chuẩn Tuyệt Đối | C=Tự động dừng bơm khi đạt mức áp suất đã cài đặt, giúp hạn chế bơm quá áp và thuận tiện khi sử dụng.
+R15 | B=Đa Năng, Sạc Điện Thoại, Laptop, iPad... | C=Có thể sử dụng như nguồn điện dự phòng để sạc các thiết bị điện tử khi cần thiết.
+R16 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R17 | B=Tiện lợi cho những chuyến đi xa | C=Dung lượng pin lớn giúp thiết bị có thể sử dụng nhiều lần, phù hợp mang theo xe để chủ động xử lý các tình huống phát sinh.
+R18 | B=Xử lý sự cố  lốp non, xì hơi, dễ hơn | C=Bơm điện áp suất cao giúp bổ sung hơi cho lốp ngay khi cần, thuận tiện khi đang di chuyển.
+R19 | B=Vệ sinh xe nhanh chóng | C=Chức năng thổi bụi hỗ trợ làm sạch các vị trí nhỏ, khe kẽ trong khoang xe mà không cần thêm thiết bị riêng.
+R20 | B=Đa năng dùng được nhiều  | C=sử lý các trường hợp khác như bơm xe máy, xe đạp, bơm bóng, bơm phao...
+R21 | B=Hỗ trợ khi gặp sự cố ban đêm hoặc tìm kiếm đồ | C=Đèn LED SOS hỗ trợ chiếu sáng và phát tín hiệu khi xe gặp sự cố ở nơi thiếu ánh sáng.
+R22 | B=Làm Pin dự phòng cho những thiết bị điện tử | C=Có thể dùng để sạc điện thoại, iPad, laptop và các thiết bị tương thích khi cần nguồn điện khẩn cấp.
+R23 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R27 | B=THÔNG TIN BÁN HÀNG
+R28 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R29 | B=Bảo hành:  | C=Bảo hành 12 tháng: 1 đổi 1 trong thời gian 6 tháng đầu 
+R30 | B=Qùa tặng khuyến mãi:
+R31 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/bom-kich-binh-pk026/
+R32 | B=Đối thủ tham khảo | C=https://wincavn.com/may-bom-khi-t1000
+R33 | C=https://icar.vn/san-pham/bom-dien-o-to-mini-ipress-p28
+
+## HTD-P25
+R2 | B=HTD-P25
+R3 | B=MÔ TẢ SẢN PHẨM 
+R4 | B=P25 là giải pháp bơm lốp tiện lợi cho ô tô, xe máy và các nhu cầu bơm hơi khác. Thiết kế nhỏ gọn, pin 6.000mAh, áp suất tối đa 160 PSI, hỗ trợ bơm nhanh và tự động ngắt khi đạt mức áp suất cài đặt.
+R5 | B=THÔNG TIN KỸ THUẬT 
+R6 | B=Dung Lượng Pin 6000 mAh | C=Pin dung lượng lớn, hỗ trợ sử dụng thiết bị thuận tiện khi di chuyển và trong các tình huống cần bơm lốp.
+R7 | B=Áp Suất Tối Đa 160 PSI | C=Áp suất bơm cao, đáp ứng nhu cầu bơm lốp ô tô, xe máy và nhiều vật dụng khác.
+R8 | B=Nguồn Kép Pin & Tẩu 12V | C=Có thể sử dụng nguồn pin tích hợp hoặc nguồn điện từ tẩu 12V trên xe, linh hoạt trong quá trình sử dụng.
+R9 | B=SẢN PHẨM LÀM ĐƯỢC GÌ ?  (Tính năng nổi bật)
+R10 | B=Đèn LED Cứu Hộ SOS | C=Hỗ trợ chiếu sáng và phát tín hiệu SOS khi xe gặp sự cố vào ban đêm hoặc nơi thiếu ánh sáng.
+R11 | B=Tự Động Ngắt Áp Suất Chuẩn Tuyệt Đối | C=Tự động dừng bơm khi đạt mức áp suất cài đặt, hạn chế bơm quá áp và không cần theo dõi liên tục.
+R12 | B=Đa Năng, Sạc Điện Thoại, Laptop, iPad... | C=Có thể sử dụng như nguồn điện dự phòng để hỗ trợ sạc các thiết bị điện tử khi cần.
+R13 | B=Tự Ngắt Nghỉ Bơm Khi Quá Nhiệt 75° | C=Tự động ngừng hoạt động khi nhiệt độ đạt khoảng 75°C, giúp bảo vệ thiết bị trong quá trình bơm.
+R14 | B=Nguồn Điện Kép Tiện Lợi | C=Linh hoạt chuyển đổi giữa nguồn pin và nguồn tẩu 12V, giúp duy trì khả năng sử dụng ngay cả khi pin yếu.
+R15 | B=SẢN PHẨM GIÚP GÌ CHO KHÁCH ? (Giải pháp)
+R16 | B=Tiện lợi cho những chuyến đi xa | C=Dung lượng pin lớn giúp thiết bị có thể sử dụng nhiều lần, phù hợp mang theo xe để chủ động xử lý các tình huống phát sinh.
+R17 | B=Xử lý sự cố  lốp non, xì hơi, dễ hơn | C=Bơm điện áp suất cao giúp bổ sung hơi cho lốp ngay khi cần, thuận tiện khi đang di chuyển.
+R18 | B=Đa năng dùng được nhiều  | C=sử lý các trường hợp khác như bơm xe máy, xe đạp, bơm bóng, bơm phao...
+R19 | B=Hỗ trợ khi gặp sự cố ban đêm hoặc tìm kiếm đồ | C=Đèn LED SOS hỗ trợ chiếu sáng và phát tín hiệu khi xe gặp sự cố ở nơi thiếu ánh sáng.
+R20 | B=Làm Pin dự phòng cho những thiết bị điện tử | C=Có thể dùng để sạc điện thoại, iPad, laptop và các thiết bị tương thích khi cần nguồn điện khẩn cấp.
+R21 | B=ĐIỂM CHUYỂN ĐỔI (So với đối thủ cùng ngành)
+R25 | B=THÔNG TIN BÁN HÀNG
+R26 | B=Bán lẻ niêm yết:\nBán đại lý/grarage:
+R27 | B=Bảo hành:  | C=Bảo hành 12 tháng: 1 đổi 1 trong thời gian 6 tháng đầu 
+R28 | B=Qùa tặng khuyến mãi:
+R29 | B=Link sản phẩm:  | C=https://htd.net.vn/san-pham/bom-dien-mini-p25/
+R30 | B=Đối thủ tham khảo | C=https://wincavn.com/may-bom-khi-t2000
+R31 | C=https://icar.vn/san-pham/bom-dien-mini-da-nang-icar-ipress-p68
+R32 | C=https://vietmap.vn/kich-binh-bom-lop

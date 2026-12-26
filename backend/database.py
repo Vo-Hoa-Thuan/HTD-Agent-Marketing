@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import AsyncGenerator
 
-from sqlalchemy import event
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 from sqlmodel import SQLModel, select
@@ -25,7 +25,11 @@ BACKUP_DIR = BASE_DIR / "backups"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
-engine = create_async_engine(settings.DATABASE_URL, echo=False, future=True)
+_db_url = settings.DATABASE_URL
+if _db_url.startswith("sqlite:///"):
+    _db_url = _db_url.replace("sqlite:///", "sqlite+aiosqlite:///", 1)
+
+engine = create_async_engine(_db_url, echo=False, future=True)
 
 
 @event.listens_for(engine.sync_engine, "connect")
@@ -182,6 +186,38 @@ async def init_db() -> None:
     backup_database_if_exists()
     async with engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
+        # Safe lightweight migrations for existing V1.0/V1.1/V1.2 SQLite DB
+        for tbl in ("tasks", "approvals"):
+            cols_res = await conn.execute(text(f"PRAGMA table_info({tbl});"))
+            col_names = {r[1] for r in cols_res.fetchall()}
+            if "is_qa_test" not in col_names:
+                await conn.execute(text(f"ALTER TABLE {tbl} ADD COLUMN is_qa_test INTEGER DEFAULT 0;"))
+        # V2.0 Task columns for Universal Shared Workspace
+        t_cols_res = await conn.execute(text("PRAGMA table_info(tasks);"))
+        t_cols = {r[1] for r in t_cols_res.fetchall()}
+        v2_task_cols = {
+            "account_id": "TEXT DEFAULT 'local_agent'",
+            "request_source": "TEXT DEFAULT 'UI'",
+            "idempotency_key": "TEXT",
+            "locked_by": "TEXT",
+            "lock_expires_at": "DATETIME",
+            "remaining_work": "TEXT",
+            "changes_made": "TEXT DEFAULT '{}'",
+            "rollback_ref": "TEXT",
+            "approval_id": "TEXT",
+        }
+        for col_name, col_def in v2_task_cols.items():
+            if col_name not in t_cols:
+                await conn.execute(text(f"ALTER TABLE tasks ADD COLUMN {col_name} {col_def};"))
+        await conn.execute(
+            text("UPDATE tasks SET is_qa_test = 1 WHERE id LIKE 'task_test_%' OR workflow_code = 'HTD_BUSINESS_SCENARIO';")
+        )
+        await conn.execute(
+            text("UPDATE approvals SET is_qa_test = 1 WHERE id LIKE 'apr_test_%' OR task_id IN (SELECT id FROM tasks WHERE is_qa_test = 1);")
+        )
+        await conn.exec_driver_sql(
+            "CREATE VIRTUAL TABLE IF NOT EXISTS kb_fts USING fts5(id UNINDEXED, topic, category, content, source_name UNINDEXED);"
+        )
 
     async with async_session_factory() as session:
         # Project
@@ -255,3 +291,46 @@ async def init_db() -> None:
                 session.add(KnowledgeBase(**kb))
 
         await session.commit()
+    await sync_kb_fts()
+
+
+async def sync_kb_fts() -> int:
+    """Rebuilds SQLite FTS5 index from knowledge_base table."""
+    async with async_session_factory() as session:
+        rows = (await session.execute(select(KnowledgeBase))).scalars().all()
+        await session.execute(text("DELETE FROM kb_fts;"))
+        for r in rows:
+            await session.execute(
+                text("INSERT INTO kb_fts (id, topic, category, content, source_name) VALUES (:id, :topic, :cat, :content, :src);"),
+                {"id": r.id, "topic": r.topic, "cat": r.category, "content": r.content, "src": r.source_name},
+            )
+        await session.commit()
+        return len(rows)
+
+
+async def search_kb_fts(query_text: str, limit: int = 5) -> list[dict]:
+    """Retrieves top-K relevant Knowledge Base entries via SQLite FTS5."""
+    import re
+    tokens = [t for t in re.findall(r"[A-Za-z0-9À-ỹ]+", query_text) if len(t) >= 2][:8]
+    if not tokens:
+        async with async_session_factory() as session:
+            rows = (await session.execute(select(KnowledgeBase).limit(limit))).scalars().all()
+            return [r.model_dump() for r in rows]
+
+    fts_query = " OR ".join(tokens)
+    async with async_session_factory() as session:
+        try:
+            res = await session.execute(
+                text("SELECT id, topic, category, content, source_name FROM kb_fts WHERE kb_fts MATCH :q ORDER BY rank LIMIT :lim;"),
+                {"q": fts_query, "lim": limit},
+            )
+            hits = [
+                {"id": r[0], "topic": r[1], "category": r[2], "content": r[3], "source_name": r[4]}
+                for r in res.fetchall()
+            ]
+            if hits:
+                return hits
+        except Exception:
+            pass
+        rows = (await session.execute(select(KnowledgeBase).limit(limit))).scalars().all()
+        return [r.model_dump() for r in rows]

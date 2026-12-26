@@ -49,7 +49,19 @@ class Settings(BaseSettings):
     # HTD Data Roots (READ_ONLY)
     HTD_DATA_ROOTS: str = r"D:\HTD,D:\HTD-AI-SEO,D:\htd-seo-ai-command-center,D:\HTD_Workspace"
     GOOGLE_SHEETS_MODE: str = "SNAPSHOT_MODE"
+    GOOGLE_OAUTH_CLIENT_PATH: str = ""
+    GOOGLE_OAUTH_CLIENT_SECRETS_FILE: str = ""
+    GOOGLE_OAUTH_TOKEN_FILE: str = ""
     GOOGLE_SERVICE_ACCOUNT_PATH: str = ""
+    GSC_SITE_URL: str = "https://htd.net.vn/"
+    GA4_PROPERTY_ID: str = ""
+    WP_BASE_URL: str = "https://htd.net.vn"
+    WP_USERNAME: str = ""
+    WP_APP_PASSWORD: str = ""
+    PAGESPEED_API_KEY: str = ""
+    APP_SECRET_KEY: str = ""
+    MCP_ACCESS_TOKEN: str = ""
+    HTD_CENTRAL_SHEET_ID: str = "1hpZYRV0DVa2WAvBgxosXVdsXKzOmgwK3HPhvfZOUxls"
 
     @property
     def data_roots_list(self) -> List[Path]:
