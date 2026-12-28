@@ -53,19 +53,44 @@ export default function A6ApiPanel({ onNotice }) {
   const csrf = status?.csrf_token || '';
 
   const callAdmin = async (url, method, body) => {
-    const res = await fetch(url, {
+    let token = status?.csrf_token || '';
+    if (!token) {
+      try {
+        const sr = await fetch('/api/a6api/status', { cache: 'no-store' });
+        if (sr.ok) {
+          const sd = await sr.json();
+          setStatus(sd);
+          token = sd.csrf_token || '';
+        }
+      } catch (_) {}
+    }
+    const doFetch = (tok) => fetch(url, {
       method,
       headers: {
         'Content-Type': 'application/json',
-        'X-HTD-CSRF': csrf,
+        'X-HTD-CSRF': tok,
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
+    let res = await doFetch(token);
+    if (res.status === 403) {
+      try {
+        const sr = await fetch('/api/a6api/status', { cache: 'no-store' });
+        if (sr.ok) {
+          const sd = await sr.json();
+          setStatus(sd);
+          if (sd.csrf_token) {
+            token = sd.csrf_token;
+            res = await doFetch(token);
+          }
+        }
+      } catch (_) {}
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail || 'Lỗi thao tác'));
     }
-    if (data.status) setStatus((prev) => ({ ...data.status, csrf_token: prev?.csrf_token || csrf }));
+    if (data.status) setStatus((prev) => ({ ...data.status, csrf_token: prev?.csrf_token || token }));
     else await loadStatus();
     return data;
   };
@@ -288,6 +313,7 @@ export default function A6ApiPanel({ onNotice }) {
                           placeholder="sk-..."
                           value={keyInputs[slot] || ''}
                           onChange={(e) => setKeyInputs((prev) => ({ ...prev, [slot]: e.target.value }))}
+                          onKeyDown={(e) => { if (e.key === 'Enter') handleSaveSlot(slot, hasKey); }}
                         />
                         <button className="btn primary" onClick={() => handleSaveSlot(slot, hasKey)}>Lưu</button>
                         {editingSlot === slot && (

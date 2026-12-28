@@ -23,7 +23,8 @@ from backend.connectors.google_oauth import (
     sync_google_sheet_readonly,
     sync_gsc_readonly,
 )
-from backend.connectors.registry import refresh_all_connectors
+from backend.connectors.live_sync import sync_single_connector
+from backend.connectors.registry import enrich_connectors_truth, refresh_all_connectors
 from backend.connectors.wordpress_client import (
     cross_check_products_vs_master,
     sync_wordpress_public_readonly,
@@ -34,14 +35,19 @@ from backend.data.htd_importer import (
     scan_htd_sources,
 )
 from backend.database import async_session_factory, init_db
+from backend.engine.approval_audit import audit_approvals
 from backend.engine.workflow_engine import (
     WORKFLOW_DEFINITIONS,
     workflow_engine,
     ws_manager,
 )
+from backend.engine.v25_automation import get_business_performance, load_automation_schedules, update_automation_schedule
+from backend.engine.v25_command_center import get_ai_resource_center, get_marketing_command_center
+from backend.engine.v25_intelligence import analyze_seo_intelligence, analyze_social_intelligence, create_content_factory_item
 from backend.engine.wp_action_engine import wp_apply_approved, wp_audit_batch, wp_create_preview_proposal, wp_rollback
 from backend.mcp.htd_mcp_server import MCP_TOOLS, execute_mcp_tool
 from backend.router.a6_service import ADMIN_CSRF_TOKEN, a6_service
+from backend.router.public_routes import router as public_ai_router
 from backend.models import (
     Agent,
     AgentRuntimeStatus,
@@ -78,9 +84,12 @@ async def lifespan(_app: FastAPI):
     await workflow_engine.stop()
 
 
+APP_VERSION = "2.5.0"
+APP_BUILD_TIME = "2026-12-27T20:50:00+07:00"
+
 app = FastAPI(
-    title="HTD AI Marketing Office V1.0",
-    version="1.0.0",
+    title="HTD AI Marketing Office V2.5",
+    version=APP_VERSION,
     lifespan=lifespan,
 )
 
@@ -103,12 +112,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(public_ai_router)
 
 
 # --- Request Schemas ---
 class GoalRequest(BaseModel):
     goal: str
     priority: str = "P1"
+    routing_mode: str = "LOCAL"
+    selected_provider: Optional[str] = None
+    public_batch_id: Optional[str] = None
+    public_items: Optional[list[Dict[str, Any]]] = None
 
 
 class ApprovalDecisionRequest(BaseModel):
@@ -400,7 +414,7 @@ async def dashboard_overview() -> Dict[str, Any]:
         agents = (await session.execute(select(Agent))).scalars().all()
         statuses = (await session.execute(select(AgentStatus))).scalars().all()
         tasks = (await session.execute(select(Task))).scalars().all()
-        approvals = (await session.execute(select(Approval))).scalars().all()
+        apr_audit = await audit_approvals(session, include_qa=False)
         last_sync = (
             await session.execute(select(SyncLog).order_by(SyncLog.id.desc()).limit(1))
         ).scalars().first()
@@ -412,15 +426,29 @@ async def dashboard_overview() -> Dict[str, Any]:
     running_agents = sum(
         1 for s in statuses if s.status in (AgentRuntimeStatus.RUNNING, AgentRuntimeStatus.REVIEWING)
     )
+    non_qa_tasks = [t for t in tasks if not t.is_qa_test]
 
     return {
+        "app_version": APP_VERSION,
+        "build_time": APP_BUILD_TIME,
         "active_agents_count": active_agents,
         "total_agents_count": len(agents),
         "running_agents_count": running_agents,
-        "tasks_running": sum(1 for t in tasks if t.status in (TaskStatus.RUNNING, TaskStatus.QUEUED)),
-        "tasks_waiting_approval": sum(1 for a in approvals if a.status.value == "PENDING"),
-        "tasks_completed": sum(1 for t in tasks if t.status == TaskStatus.COMPLETED),
-        "tasks_error": sum(1 for t in tasks if t.status == TaskStatus.ERROR),
+        "tasks_running": sum(1 for t in non_qa_tasks if t.status in (TaskStatus.RUNNING, TaskStatus.QUEUED)),
+        "tasks_waiting_approval": apr_audit["review_candidates_count"],
+        "tasks_completed": sum(1 for t in non_qa_tasks if t.status == TaskStatus.COMPLETED),
+        "tasks_error": sum(1 for t in non_qa_tasks if t.status == TaskStatus.ERROR),
+        "approval_audit": {
+            "raw_pending": apr_audit["raw_pending"],
+            "review_candidates_count": apr_audit["review_candidates_count"],
+            "unique_candidate_tasks": apr_audit["unique_candidate_tasks"],
+            "excluded_reasons": apr_audit["excluded_reasons"],
+            "buckets": apr_audit["buckets"],
+            "orphan_waiting_tasks": apr_audit["orphan_waiting_tasks"],
+            "oldest_candidate_age_hours": apr_audit["oldest_candidate_age_hours"],
+            "oldest_non_qa_age_hours": apr_audit["oldest_non_qa_age_hours"],
+            "top5_priorities": apr_audit["top5_priorities"],
+        },
         "products_count": prods_count,
         "keywords_count": kws_count,
         "last_sync_at": last_sync.created_at.isoformat() if last_sync else None,
@@ -488,19 +516,46 @@ async def list_tasks(include_qa: bool = True) -> Dict[str, Any]:
 async def submit_goal(req: GoalRequest, is_qa_test: bool = False) -> Dict[str, Any]:
     if not req.goal.strip():
         raise HTTPException(status_code=400, detail="Mục tiêu không được để trống")
-    return await workflow_engine.submit_goal(req.goal, priority=req.priority, is_qa_test=is_qa_test)
+    return await workflow_engine.submit_goal(
+        req.goal,
+        priority=req.priority,
+        is_qa_test=is_qa_test,
+        routing_mode=req.routing_mode,
+        selected_provider=req.selected_provider,
+        public_batch_id=req.public_batch_id,
+        public_items=req.public_items,
+    )
+
+
+class WorkflowRunRequest(BaseModel):
+    routing_mode: str = "LOCAL"
+    selected_provider: Optional[str] = None
+    public_batch_id: Optional[str] = None
+    public_items: Optional[list[Dict[str, Any]]] = None
 
 
 @app.post("/api/workflows/{workflow_code}/run")
-async def run_workflow(workflow_code: str, is_qa_test: bool = False) -> Dict[str, Any]:
+async def run_workflow(
+    workflow_code: str,
+    is_qa_test: bool = False,
+    body: Optional[WorkflowRunRequest] = None,
+) -> Dict[str, Any]:
     wf = WORKFLOW_DEFINITIONS.get(workflow_code)
     if not wf:
         raise HTTPException(status_code=404, detail="Không tìm thấy workflow")
     if workflow_code == "DAILY_MANAGEMENT_REPORT":
         rep = await workflow_engine.generate_daily_report()
         return {"workflow": workflow_code, "report": rep}
+    req_body = body or WorkflowRunRequest()
     return await workflow_engine.submit_goal(
-        wf["goal"], priority=wf["priority"], workflow_code=workflow_code, is_qa_test=is_qa_test
+        wf["goal"],
+        priority=wf["priority"],
+        workflow_code=workflow_code,
+        is_qa_test=is_qa_test,
+        routing_mode=req_body.routing_mode,
+        selected_provider=req_body.selected_provider,
+        public_batch_id=req_body.public_batch_id,
+        public_items=req_body.public_items,
     )
 
 
@@ -524,13 +579,9 @@ async def recover_tasks() -> Dict[str, Any]:
 
 
 @app.get("/api/approvals")
-async def list_approvals(include_qa: bool = True) -> Dict[str, Any]:
+async def list_approvals(include_qa: bool = False, bucket: Optional[str] = None) -> Dict[str, Any]:
     async with async_session_factory() as session:
-        stmt = select(Approval).order_by(Approval.created_at.desc())
-        if not include_qa:
-            stmt = stmt.where(Approval.is_qa_test == False)  # noqa: E712
-        rows = (await session.execute(stmt)).scalars().all()
-    return {"approvals": [r.model_dump() for r in rows]}
+        return await audit_approvals(session, include_qa=include_qa, bucket_filter=bucket)
 
 
 @app.post("/api/approvals/{approval_id}/decide")
@@ -545,15 +596,81 @@ async def decide_approval(approval_id: str, req: ApprovalDecisionRequest) -> Dic
 
 @app.get("/api/connectors")
 async def get_connectors() -> Dict[str, Any]:
+    extra_with_key = 0
+    extra_active = 0
+    try:
+        from backend.router.public_pool import public_pool
+        ps = public_pool.get_status()
+        for k, v in (ps.get("extra_slots") or {}).items():
+            if k.startswith("GM-"):
+                if v.get("has_key"):
+                    extra_with_key += 1
+                if v.get("has_key") and v.get("enabled") and v.get("confirmed_free"):
+                    extra_active += 1
+    except Exception:
+        pass
     async with async_session_factory() as session:
         rows = (await session.execute(select(Connector))).scalars().all()
-    return {"connectors": [r.model_dump() for r in rows]}
+        sync_logs = (await session.execute(select(SyncLog).order_by(SyncLog.id.desc()).limit(200))).scalars().all()
+    return {"connectors": enrich_connectors_truth(rows, sync_logs, extra_gemini_active=extra_active, extra_gemini_with_key=extra_with_key)}
 
 
 @app.post("/api/connectors/refresh")
 async def refresh_connectors() -> Dict[str, Any]:
     items = await refresh_all_connectors()
     return {"connectors": items}
+
+
+@app.post("/api/connectors/{connector_id}/save-key")
+async def save_connector_key(
+    connector_id: str,
+    body: A6KeyInput,
+    request: Request,
+    response: Response,
+    x_htd_csrf: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    """Saves a connector API key/token into Windows Credential Manager (never DB/.env/response)."""
+    _verify_local_admin(request, x_htd_csrf)
+    response.headers["Cache-Control"] = "no-store"
+    allowed = {"youtube_data", "facebook_graph", "woocommerce", "openseo", "windsor", "tiktok", "shopee"}
+    if connector_id not in allowed:
+        raise HTTPException(status_code=400, detail="UNSUPPORTED_CONNECTOR_KEY")
+    raw = body.key.strip()
+    if len(raw) < 8 or len(raw) > 512:
+        raise HTTPException(status_code=400, detail="INVALID_KEY_LENGTH")
+
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    class _Cred(c.Structure):
+        _fields_ = [
+            ("Flags", w.DWORD), ("Type", w.DWORD), ("TargetName", w.LPWSTR),
+            ("Comment", w.LPWSTR), ("LastWritten", w.FILETIME), ("CredentialBlobSize", w.DWORD),
+            ("CredentialBlob", c.c_void_p), ("Persist", w.DWORD), ("AttributeCount", w.DWORD),
+            ("Attributes", c.c_void_p), ("TargetAlias", w.LPWSTR), ("UserName", w.LPWSTR),
+        ]
+
+    lib = c.WinDLL("Advapi32", use_last_error=True)
+    lib.CredWriteW.argtypes = [c.POINTER(_Cred), w.DWORD]
+    lib.CredWriteW.restype = w.BOOL
+    blob = c.create_string_buffer(raw.encode("utf-8"))
+    cred = _Cred(Type=1, Persist=2, TargetName=f"HTDOffice/Connectors/{connector_id}", UserName=connector_id, CredentialBlobSize=len(raw.encode("utf-8")), CredentialBlob=c.addressof(blob))
+    try:
+        if not lib.CredWriteW(c.byref(cred), 0):
+            raise HTTPException(status_code=500, detail="VAULT_WRITE_FAILED")
+    finally:
+        c.memset(c.addressof(blob), 0, c.sizeof(blob))
+
+    async with async_session_factory() as session:
+        conn = await session.get(Connector, connector_id)
+        if conn:
+            conn.status = "READ_ONLY"
+            conn.last_error = None
+            conn.config_notes = "Đã lưu khóa an toàn trong Windows Credential Manager (READ_ONLY)"
+            session.add(conn)
+        session.add(AuditLog(actor="local_admin", action="CONNECTOR_KEY_SAVED", entity_type="connector", entity_id=connector_id, details={"ok": True}))
+        await session.commit()
+    return {"ok": True, "connector_id": connector_id, "status": "READ_ONLY"}
 
 
 @app.get("/api/connectors/google/status")
@@ -770,6 +887,79 @@ async def get_settings() -> Dict[str, Any]:
         "timezone": settings.TIMEZONE,
         "currency": settings.CURRENCY,
     }
+
+
+class ContentFactoryRequest(BaseModel):
+    product_query: str = "D10 Pro"
+    format_type: str = "FACEBOOK"
+    topic: str = ""
+    create_approval: bool = True
+    idempotency_key: Optional[str] = None
+    use_ollama: bool = False
+
+
+class AutomationUpdateRequest(BaseModel):
+    enabled: Optional[bool] = None
+    time: Optional[str] = None
+
+
+@app.post("/api/connectors/{connector_id}/sync")
+async def sync_connector_endpoint(connector_id: str, body: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    return await sync_single_connector(connector_id, body or {})
+
+
+@app.get("/api/ai/resource-center")
+async def ai_resource_center_endpoint() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await get_ai_resource_center(session)
+
+
+@app.get("/api/command-center")
+async def command_center_endpoint() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await get_marketing_command_center(session)
+
+
+@app.get("/api/intelligence/seo")
+async def seo_intelligence_endpoint() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await analyze_seo_intelligence(session)
+
+
+@app.post("/api/content-factory/create")
+async def content_factory_create_endpoint(req: ContentFactoryRequest) -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await create_content_factory_item(
+            session,
+            product_query=req.product_query,
+            format_type=req.format_type,
+            topic=req.topic,
+            create_approval=req.create_approval,
+            idempotency_key=req.idempotency_key,
+            use_ollama=req.use_ollama,
+        )
+
+
+@app.get("/api/intelligence/social")
+async def social_intelligence_endpoint() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await analyze_social_intelligence(session)
+
+
+@app.get("/api/automation/schedules")
+async def automation_schedules_endpoint() -> Dict[str, Any]:
+    return {"schedules": load_automation_schedules()}
+
+
+@app.post("/api/automation/schedules/{schedule_id}")
+async def automation_schedule_update_endpoint(schedule_id: str, req: AutomationUpdateRequest) -> Dict[str, Any]:
+    return {"schedules": update_automation_schedule(schedule_id, enabled=req.enabled, time_hhmm=req.time)}
+
+
+@app.get("/api/performance/business")
+async def business_performance_endpoint() -> Dict[str, Any]:
+    async with async_session_factory() as session:
+        return await get_business_performance(session)
 
 
 @app.websocket("/ws")

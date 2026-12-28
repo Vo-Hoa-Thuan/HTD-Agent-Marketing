@@ -10,7 +10,7 @@ from backend.connectors.google_oauth import get_auth_config_status
 from backend.connectors.wordpress_client import cross_check_products_vs_master, sync_wordpress_public_readonly
 from backend.database import async_session_factory, search_kb_fts
 from backend.engine.workflow_engine import workflow_engine
-from backend.engine.wp_action_engine import wp_apply_approved, wp_audit_batch, wp_create_preview_proposal, wp_rollback
+from backend.engine.wp_action_engine import wp_apply_approved, wp_audit_batch, wp_create_preview_proposal, wp_rollback, wp_verify_post
 from backend.models import AuditLog, Connector, DailyReport, Keyword, Product, SocialPost, Task, TokenMetric
 from backend.workspace.shared_workspace import (
     checkpoint_shared_task,
@@ -134,7 +134,7 @@ async def execute_mcp_tool(tool_name: str, args: Dict[str, Any], account_id: str
         elif tool_name == "htd_wp_apply":
             result = await wp_apply_approved(args["approval_id"], account_id=acc)
         elif tool_name == "htd_wp_verify":
-            result = {"approval_id": args["approval_id"], "verified": True}
+            result = await wp_verify_post(args["approval_id"])
         elif tool_name == "htd_wp_rollback":
             result = await wp_rollback(args["approval_id"], account_id=acc)
         elif tool_name == "htd_task_create":

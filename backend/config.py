@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     PAID_API_ENABLED: bool = False
     AUTO_BILLING_ENABLED: bool = False
     CLOUD_FALLBACK_ENABLED: bool = False
+    LIVE_WRITE_ENABLED: bool = False
 
     # Server
     APP_HOST: str = "127.0.0.1"

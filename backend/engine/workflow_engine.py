@@ -32,6 +32,11 @@ from backend.models import (
     TaskResult,
     TaskStatus,
 )
+from backend.engine.marketing_workflows import (
+    build_verified_fact_pack,
+    generate_v24_daily_report,
+    run_deterministic_workflow_check,
+)
 from backend.router.model_router import ModelRouterError, model_router
 
 
@@ -137,21 +142,21 @@ class WorkflowEngine:
                     pass
 
     async def _daily_1715_loop(self) -> None:
-        """Automatic Daily Management Report scheduler at 17:15 Asia/Ho_Chi_Minh (Phase 23)."""
+        """Automatic Daily Management Report scheduler at 17:15 Asia/Ho_Chi_Minh (atomic claim + enabled guard)."""
+        from backend.engine.v25_automation import claim_schedule_run, finish_schedule_run
         vn_tz = timezone(timedelta(hours=7))
         while True:
             try:
                 now_vn = datetime.now(vn_tz)
                 if now_vn.hour == 17 and now_vn.minute == 15:
                     today_str = now_vn.strftime("%Y-%m-%d")
-                    async with async_session_factory() as session:
-                        existing = (
-                            await session.execute(
-                                select(DailyReport).where(DailyReport.report_date == today_str)
-                            )
-                        ).scalars().first()
-                    if not existing:
-                        await self.generate_daily_report()
+                    if claim_schedule_run("mgmt_report", today_str, scope="daily_report"):
+                        try:
+                            await self.generate_daily_report()
+                            finish_schedule_run("mgmt_report", today_str, success=True, scope="daily_report")
+                        except Exception:
+                            finish_schedule_run("mgmt_report", today_str, success=False, scope="daily_report")
+                            raise
                 await asyncio.sleep(50.0)
             except asyncio.CancelledError:
                 raise
@@ -255,10 +260,20 @@ class WorkflowEngine:
         workflow_code: Optional[str] = None,
         run_async: bool = True,
         is_qa_test: bool = False,
+        routing_mode: str = "LOCAL",
+        selected_provider: Optional[str] = None,
+        public_batch_id: Optional[str] = None,
+        public_items: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
         """Director receives user goal, prevents duplicates, decomposes into specialist tasks."""
         dedup_hash = hashlib.sha256(f"{workflow_code or 'GOAL'}:{goal_text.strip()}".encode("utf-8")).hexdigest()[:24]
         parent_id = f"task_{uuid.uuid4().hex[:12]}"
+        routing_meta = {
+            "routing_mode": routing_mode,
+            "selected_provider": selected_provider,
+            "public_batch_id": public_batch_id,
+            "public_items": public_items or [],
+        }
 
         async with async_session_factory() as session:
             # Duplicate prevention for active tasks
@@ -283,6 +298,7 @@ class WorkflowEngine:
                 status=TaskStatus.QUEUED,
                 is_qa_test=is_qa_test,
                 dedup_hash=dedup_hash,
+                checkpoint_data=routing_meta,
             )
             session.add(parent_task)
             session.add(
@@ -342,9 +358,13 @@ class WorkflowEngine:
                     await self._queue.put(task_id)
                     return
 
-            # Save checkpoint before running
+            # Save checkpoint before running (preserve routing metadata)
             task.status = TaskStatus.RUNNING
-            task.checkpoint_data = {"step": "before_llm", "saved_at": datetime.now(timezone.utc).isoformat()}
+            task.checkpoint_data = {
+                **(task.checkpoint_data or {}),
+                "step": "before_llm",
+                "saved_at": datetime.now(timezone.utc).isoformat(),
+            }
             task.updated_at = datetime.now(timezone.utc)
             session.add(task)
             await session.commit()
@@ -411,16 +431,32 @@ class WorkflowEngine:
             "Trả về JSON đúng schema: "
             '{"analysis_vi": "...", "subtasks": [{"agent_id": "...", "title": "...", "description": "...", "priority": "P0|P1|P2", "requires_approval": true|false}]}'
         )
-        res = await model_router.generate_ollama(
-            prompt=prompt,
-            system_prompt=agent.system_prompt,
-            agent_id=agent.id,
-            task_id=task.id,
-            json_schema=DirectorPlanSchema,
-            cancel_event=cancel_ev,
-        )
-        plan = res["structured"]
+        try:
+            res = await model_router.generate_ollama(
+                prompt=prompt,
+                system_prompt=agent.system_prompt,
+                agent_id=agent.id,
+                task_id=task.id,
+                json_schema=DirectorPlanSchema,
+                cancel_event=cancel_ev,
+            )
+            plan = res["structured"]
+            model_used = res["model"]
+        except ModelRouterError:
+            # Structured Python fallback when Ollama is offline/unavailable
+            model_used = "python_template_fallback"
+            plan = {
+                "analysis_vi": f"[Mẫu Python] Phân rã nhiệm vụ cho {task.workflow_code or 'GOAL'} (Ollama đang ngoại tuyến).",
+                "subtasks": [
+                    {"agent_id": "agent_02_website_seo", "title": "Rà soát Website SEO htd.net.vn", "description": task.description, "priority": "P0", "requires_approval": True},
+                    {"agent_id": "agent_03_content_seo", "title": "Kiểm tra từ khóa & Content Master", "description": task.description, "priority": "P1", "requires_approval": True},
+                    {"agent_id": "agent_04_social_media", "title": "Soạn nháp Social SEO đa kênh", "description": task.description, "priority": "P1", "requires_approval": True},
+                    {"agent_id": "agent_05_growth", "title": "Đối chiếu khoảng cách đối thủ", "description": task.description, "priority": "P1", "requires_approval": True},
+                ],
+            }
+
         subtask_ids: List[str] = []
+        parent_cp = task.checkpoint_data or {}
 
         async with async_session_factory() as session:
             session.add(
@@ -428,7 +464,7 @@ class WorkflowEngine:
                     id=f"res_{uuid.uuid4().hex[:12]}",
                     task_id=task.id,
                     agent_id=agent.id,
-                    model_used=res["model"],
+                    model_used=model_used,
                     summary_vi=plan["analysis_vi"],
                     structured_output=plan,
                     data_sources_used={"sources": ["HTD Knowledge Base", "SQLite"]},
@@ -456,13 +492,20 @@ class WorkflowEngine:
                         status=TaskStatus.QUEUED,
                         is_qa_test=task.is_qa_test,
                         requires_approval=bool(sub.get("requires_approval", False)),
+                        checkpoint_data={
+                            "routing_mode": parent_cp.get("routing_mode", "LOCAL"),
+                            "selected_provider": parent_cp.get("selected_provider"),
+                            "public_batch_id": parent_cp.get("public_batch_id"),
+                            "public_items": parent_cp.get("public_items") or [],
+                            "a6_job_uuid_hex": uuid.uuid4().hex,
+                        },
                     )
                 )
 
             t = await session.get(Task, task.id)
             if t:
                 t.status = TaskStatus.COMPLETED
-                t.checkpoint_data = {"step": "decomposed", "subtasks": subtask_ids}
+                t.checkpoint_data = {**parent_cp, "step": "decomposed", "subtasks": subtask_ids}
                 t.updated_at = datetime.now(timezone.utc)
                 session.add(t)
             await session.commit()
@@ -481,23 +524,77 @@ class WorkflowEngine:
     async def _run_specialist_task(
         self, task: Task, agent: Agent, context_text: str, cancel_ev: asyncio.Event
     ) -> None:
-        prompt = (
-            f"{context_text}\n\n"
-            f"NHIỆM VỤ ĐƯỢC GIAO:\nTiêu đề: {task.title}\nChi tiết: {task.description}\n\n"
-            "Hãy thực hiện phân tích và đề xuất hành động cụ thể bằng tiếng Việt. "
-            "Nếu đề xuất có tác động đến website production, Google Sheets sản xuất hoặc đăng bài Social, "
-            "đặt needs_human_approval = true và approval_action_type tương ứng (WP_PUBLISH / SHEETS_WRITE / SOCIAL_POST).\n"
-            'Trả về JSON đúng schema: {"summary_vi": "...", "action_items": ["..."], "needs_human_approval": true|false, "approval_action_type": "..."}'
-        )
-        res = await model_router.generate_ollama(
-            prompt=prompt,
-            system_prompt=agent.system_prompt,
-            agent_id=agent.id,
-            task_id=task.id,
-            json_schema=SpecialistOutputSchema,
-            cancel_event=cancel_ev,
-        )
-        out = res["structured"]
+        cp = task.checkpoint_data or {}
+        routing_mode = cp.get("routing_mode", "LOCAL")
+        selected_provider = cp.get("selected_provider")
+        public_batch_id = cp.get("public_batch_id")
+        public_items = cp.get("public_items") or []
+
+        async with async_session_factory() as session:
+            fact_pack = await build_verified_fact_pack(session, f"{task.title} {task.description}")
+            wf_evidence = await run_deterministic_workflow_check(
+                session, task.workflow_code or "GOAL", fact_pack, task.description
+            )
+
+        # Route approved public copy tasks through PublicAIPool when routing_mode != LOCAL
+        if routing_mode != "LOCAL" and public_batch_id and public_items and agent.id in ("agent_03_content_seo", "agent_04_social_media"):
+            from backend.router.public_pool import public_pool
+            drafts_out = []
+            providers_used = set()
+            task_kind = "facebook" if agent.id == "agent_04_social_media" else "seo"
+            for idx, item in enumerate(public_items):
+                job_id = hashlib.md5(f"{task.id}:{idx}:{cp.get('a6_job_uuid_hex', '')}".encode("utf-8")).hexdigest()
+                r = await public_pool.run_public_copy(
+                    job_id=job_id,
+                    task_type=task_kind,
+                    public_data=item,
+                    approved_public=True,
+                    routing_mode=routing_mode,
+                    selected_provider=selected_provider,
+                    batch_id=public_batch_id,
+                )
+                providers_used.add(r.get("provider", "OLLAMA_LOCAL"))
+                drafts_out.append({"item": item.get("product"), "result": r})
+
+            model_used = ",".join(sorted(providers_used))
+            out = {
+                "summary_vi": f"Đã xử lý {len(drafts_out)} bản nháp công khai qua nguồn: {model_used}.",
+                "action_items": [f"{d['item']}: {d['result'].get('status')} ({d['result'].get('provider')})" for d in drafts_out],
+                "drafts": drafts_out,
+                "needs_human_approval": True,
+                "approval_action_type": "SOCIAL_POST" if agent.id == "agent_04_social_media" else "WP_PUBLISH",
+            }
+        else:
+            prompt = (
+                f"{context_text}\n\n"
+                f"NHIỆM VỤ ĐƯỢC GIAO:\nTiêu đề: {task.title}\nChi tiết: {task.description}\n\n"
+                "Hãy thực hiện phân tích và đề xuất hành động cụ thể bằng tiếng Việt. "
+                "Nếu đề xuất có tác động đến website production, Google Sheets sản xuất hoặc đăng bài Social, "
+                "đặt needs_human_approval = true và approval_action_type tương ứng (WP_PUBLISH / SHEETS_WRITE / SOCIAL_POST).\n"
+                'Trả về JSON đúng schema: {"summary_vi": "...", "action_items": ["..."], "needs_human_approval": true|false, "approval_action_type": "..."}'
+            )
+            try:
+                res = await model_router.generate_ollama(
+                    prompt=prompt,
+                    system_prompt=agent.system_prompt,
+                    agent_id=agent.id,
+                    task_id=task.id,
+                    json_schema=SpecialistOutputSchema,
+                    cancel_event=cancel_ev,
+                )
+                out = res["structured"]
+                model_used = res["model"]
+            except ModelRouterError as exc:
+                model_used = "python_template_fallback"
+                out = {
+                    "summary_vi": f"[Mẫu Python] Chờ xử lý thủ công hoặc kiểm tra Ollama ({exc}). Nhiệm vụ: {task.title}.",
+                    "action_items": ["Kiểm tra lại kết nối Ollama hoặc bàn giao ChatGPT."],
+                    "needs_human_approval": True,
+                    "approval_action_type": "REVIEW_REQUIRED",
+                }
+
+            out["workflow_evidence"] = wf_evidence
+
         needs_approval = bool(task.requires_approval or out.get("needs_human_approval"))
 
         async with async_session_factory() as session:
@@ -506,10 +603,10 @@ class WorkflowEngine:
                     id=f"res_{uuid.uuid4().hex[:12]}",
                     task_id=task.id,
                     agent_id=agent.id,
-                    model_used=res["model"],
+                    model_used=model_used,
                     summary_vi=out["summary_vi"],
                     structured_output=out,
-                    data_sources_used={"sources": ["HTD Knowledge Base", "SQLite"]},
+                    data_sources_used={"sources": ["HTD Knowledge Base", "SQLite"], "routing_mode": routing_mode},
                 )
             )
             t = await session.get(Task, task.id)
@@ -547,9 +644,15 @@ class WorkflowEngine:
         )
 
     async def decide_approval(
-        self, approval_id: str, approve: bool, reviewer: str = "admin", note: str = ""
+        self,
+        approval_id: str,
+        approve: bool,
+        reviewer: str = "admin",
+        note: str = "",
+        expected_hash: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """FAIL_CLOSED approval gate: only executes/completes when explicitly approved."""
+        """FAIL_CLOSED approval gate: checks expiry and content_hash integrity before approving."""
+        import json as _json
         async with async_session_factory() as session:
             apr = await session.get(Approval, approval_id)
             if not apr:
@@ -561,6 +664,11 @@ class WorkflowEngine:
                 session.add(apr)
                 await session.commit()
                 return {"error": "FAIL_CLOSED: Yêu cầu phê duyệt đã hết hạn, không thực thi."}
+            pdata = apr.payload_data or {}
+            if approve and pdata.get("content_hash") and "draft" in pdata:
+                cur_hash = hashlib.sha256(_json.dumps(pdata["draft"], sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+                if cur_hash != pdata.get("content_hash") or (expected_hash and expected_hash != cur_hash):
+                    return {"error": "CONTENT_HASH_MISMATCH: Nội dung đã bị chỉnh sửa sau khi tạo hash, từ chối duyệt."}
 
             apr.status = ApprovalStatus.APPROVED if approve else ApprovalStatus.REJECTED
             apr.reviewed_by = reviewer
@@ -627,35 +735,9 @@ class WorkflowEngine:
         return True
 
     async def generate_daily_report(self) -> Dict[str, Any]:
-        """Generates WORKFLOW 05 Daily Management Report in Vietnamese."""
-        today_str = datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d")
+        """Generates WORKFLOW 05 Daily Management Report (V2.4: Asia/Ho_Chi_Minh, excludes QA, deduplicated)."""
         async with async_session_factory() as session:
-            tasks = (await session.execute(select(Task))).scalars().all()
-            completed = [t for t in tasks if t.status == TaskStatus.COMPLETED]
-            waiting = [t for t in tasks if t.status == TaskStatus.WAITING_APPROVAL]
-            errored = [t for t in tasks if t.status == TaskStatus.ERROR]
-
-            summary_lines = [
-                f"BÁO CÁO QUẢN TRỊ MARKETING HTD NGÀY {today_str} (Asia/Ho_Chi_Minh)",
-                f"- Công việc đã hoàn thành: {len(completed)}",
-                f"- Đề xuất đang chờ duyệt (FAIL_CLOSED): {len(waiting)}",
-                f"- Công việc lỗi cần xử lý: {len(errored)}",
-            ]
-            rep = DailyReport(
-                id=f"rep_{today_str}_{uuid.uuid4().hex[:6]}",
-                report_date=today_str,
-                summary_vi="\n".join(summary_lines),
-                completed_tasks=len(completed),
-                pending_approvals=len(waiting),
-                failed_tasks=len(errored),
-                report_data={
-                    "completed_titles": [t.title for t in completed[-10:]],
-                    "waiting_titles": [t.title for t in waiting[-10:]],
-                },
-            )
-            session.add(rep)
-            await session.commit()
-            return rep.model_dump()
+            return await generate_v24_daily_report(session)
 
 
 workflow_engine = WorkflowEngine()

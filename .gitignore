@@ -20,12 +20,16 @@ secrets/
 *token*.json
 
 # Database & Logs & Backups
+*.db
+*.sqlite3
 data/*.db
 data/*.db-shm
 data/*.db-wal
 backups/
 logs/
 *.log
+.pytest_tmp/
+*.zip
 
 # Cloned upstream sources (kept separate)
 sources/

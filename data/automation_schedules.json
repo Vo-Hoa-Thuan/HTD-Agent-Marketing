@@ -1,0 +1,66 @@
+[
+  {
+    "id": "data_sync",
+    "time": "07:30",
+    "name": "Đồng bộ dữ liệu (Changed-only)",
+    "workflow": "DATA_SYNC",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "morning_report",
+    "time": "08:00",
+    "name": "Báo cáo đầu ngày",
+    "workflow": "MORNING_REPORT",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "seo_audit",
+    "time": "08:30",
+    "name": "SEO Audit",
+    "workflow": "DAILY_SEO_AUDIT",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "content_opp",
+    "time": "09:00",
+    "name": "Content Opportunity",
+    "workflow": "CONTENT_OPPORTUNITY",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "social_intel",
+    "time": "10:00",
+    "name": "Social Intelligence",
+    "workflow": "SOCIAL_SEO",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "competitor_gap",
+    "time": "13:30",
+    "name": "Competitor Gap",
+    "workflow": "COMPETITOR_GAP",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "content_qa",
+    "time": "15:00",
+    "name": "Content QA",
+    "workflow": "CONTENT_QA",
+    "enabled": false,
+    "last_run_date": null
+  },
+  {
+    "id": "mgmt_report",
+    "time": "17:15",
+    "name": "Management Report",
+    "workflow": "DAILY_MANAGEMENT_REPORT",
+    "enabled": false,
+    "last_run_date": null
+  }
+]

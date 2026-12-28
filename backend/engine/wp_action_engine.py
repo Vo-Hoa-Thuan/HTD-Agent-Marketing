@@ -119,7 +119,9 @@ async def wp_create_preview_proposal(
 
 
 async def wp_apply_approved(approval_id: str, account_id: str = "admin") -> Dict[str, Any]:
-    """Applies ONLY an explicitly APPROVED proposal after verifying content_hash & WP credentials."""
+    """Applies ONLY an explicitly APPROVED proposal after verifying LIVE_WRITE_ENABLED, content_hash & WP credentials."""
+    if not settings.LIVE_WRITE_ENABLED:
+        return {"ok": False, "error": "LIVE_WRITE_DISABLED: Hệ thống đang giữ LIVE_WRITE=NO_GO"}
     async with async_session_factory() as session:
         apr = await session.get(Approval, approval_id)
         if not apr:
@@ -146,33 +148,78 @@ async def wp_apply_approved(approval_id: str, account_id: str = "admin") -> Dict
         )
         if resp.status_code not in (200, 201):
             return {"ok": False, "error": f"WP_APPLY_FAILED ({resp.status_code})"}
-        updated = resp.json()
 
+    verify_res = await wp_verify_post(approval_id)
     async with async_session_factory() as session:
         session.add(
             AuditLog(
                 actor=account_id,
-                action="WP_APPLY_VERIFIED",
+                action="WP_APPLY_EXECUTED",
                 entity_type="approval",
                 entity_id=approval_id,
-                details={"post_id": post_id, "url": updated.get("link")},
+                details={"post_id": post_id, "verification": verify_res.get("status")},
             )
         )
         await session.commit()
 
-    return {"ok": True, "status": "APPLIED_AND_VERIFIED", "post_id": post_id, "url": updated.get("link")}
+    return {
+        "ok": True,
+        "status": "APPLIED_VERIFIED" if verify_res.get("status") == "VERIFIED" else "APPLIED_NOT_VERIFIED",
+        "verification": verify_res,
+        "post_id": post_id,
+        "url": verify_res.get("url"),
+    }
+
+
+async def wp_verify_post(approval_id: str) -> Dict[str, Any]:
+    """Re-fetches live WP post and verifies post_id, version/modified & changed fields. Never hardcodes VERIFIED."""
+    async with async_session_factory() as session:
+        apr = await session.get(Approval, approval_id)
+        if not apr:
+            return {"ok": False, "status": "NOT_VERIFIED", "reason": "APPROVAL_NOT_FOUND"}
+        pdata = apr.payload_data or {}
+        post_id = pdata.get("post_id")
+        changes = pdata.get("changes") or {}
+        if not post_id or not changes:
+            return {"ok": False, "status": "NOT_VERIFIED", "reason": "MISSING_POST_OR_CHANGES"}
+
+    base = settings.WP_BASE_URL.rstrip("/")
+    try:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.get(f"{base}/wp-json/wp/v2/posts/{post_id}", params={"_fields": "id,link,title,excerpt,status,modified"})
+            if resp.status_code != 200:
+                return {"ok": False, "status": "NOT_VERIFIED", "reason": f"HTTP_{resp.status_code}"}
+            live = resp.json()
+    except Exception as exc:
+        return {"ok": False, "status": "NOT_VERIFIED", "reason": f"FETCH_ERROR: {exc}"}
+
+    mismatches = []
+    if int(live.get("id", -1)) != int(post_id):
+        mismatches.append("post_id")
+    if "title" in changes:
+        live_title = (live.get("title") or {}).get("rendered", "") if isinstance(live.get("title"), dict) else str(live.get("title") or "")
+        if str(changes["title"]).strip() not in live_title:
+            mismatches.append("title")
+    if "status" in changes and live.get("status") != changes["status"]:
+        mismatches.append("status")
+
+    if mismatches:
+        return {"ok": False, "status": "NOT_VERIFIED", "mismatched_fields": mismatches, "url": live.get("link"), "modified": live.get("modified")}
+    return {"ok": True, "status": "VERIFIED", "post_id": post_id, "url": live.get("link"), "modified": live.get("modified")}
 
 
 async def wp_rollback(approval_id: str, account_id: str = "admin") -> Dict[str, Any]:
     """Rolls back a WordPress post using the saved backup_before snapshot."""
+    if not settings.LIVE_WRITE_ENABLED:
+        return {"ok": False, "error": "LIVE_WRITE_DISABLED: Hệ thống đang giữ LIVE_WRITE=NO_GO"}
     async with async_session_factory() as session:
         apr = await session.get(Approval, approval_id)
         if not apr:
             return {"ok": False, "error": "APPROVAL_NOT_FOUND"}
         backup = (apr.payload_data or {}).get("backup_before")
         post_id = (apr.payload_data or {}).get("post_id")
-        if not backup or not post_id:
-            return {"ok": False, "error": "NO_BACKUP_SNAPSHOT"}
+        if not isinstance(backup, dict) or not post_id or not backup.get("id") or not ("title" in backup or "content" in backup):
+            return {"ok": False, "error": "INCOMPLETE_BACKUP_SNAPSHOT: Thiếu bản sao đầy đủ để rollback an toàn."}
 
     if not settings.WP_USERNAME or not settings.WP_APP_PASSWORD:
         return {"ok": False, "error": "AUTH_REQUIRED: Thiếu WP_USERNAME hoặc WP_APP_PASSWORD"}

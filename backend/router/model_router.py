@@ -27,24 +27,25 @@ class ModelRouter:
         self._semaphore = asyncio.Semaphore(settings.OLLAMA_MAX_WORKERS)
 
     async def check_ollama_health(self) -> Dict[str, Any]:
-        """Real health check against local Ollama server."""
+        """Real health check against local Ollama server, distinguishing OFFLINE, MISSING_MODEL, and READY."""
         try:
             async with httpx.AsyncClient(timeout=5.0) as client:
                 resp = await client.get(f"{settings.OLLAMA_BASE_URL}/api/tags")
                 resp.raise_for_status()
                 data = resp.json()
                 models = [m.get("name") for m in data.get("models", [])]
+                primary_ok = any(settings.OLLAMA_PRIMARY_MODEL in m for m in models)
                 return {
-                    "status": "CONNECTED",
+                    "status": "CONNECTED" if primary_ok else "MISSING_MODEL",
+                    "state_label": "Sẵn sàng" if primary_ok else f"Thiếu model {settings.OLLAMA_PRIMARY_MODEL}",
                     "base_url": settings.OLLAMA_BASE_URL,
                     "models": models,
-                    "primary_available": any(
-                        settings.OLLAMA_PRIMARY_MODEL in m for m in models
-                    ),
+                    "primary_available": primary_ok,
                 }
         except Exception as exc:
             return {
-                "status": "ERROR",
+                "status": "OFFLINE",
+                "state_label": "Mất kết nối Ollama",
                 "base_url": settings.OLLAMA_BASE_URL,
                 "models": [],
                 "primary_available": False,
